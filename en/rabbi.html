@@ -488,6 +488,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
   const hdr=$('#hdr'); const onScroll=()=>hdr.classList.toggle('solid',scrollY>40);
   addEventListener('scroll',onScroll,{passive:true}); onScroll();
   const burger=$('#burger');
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open')){burger.click();burger.focus()}});
   burger.addEventListener('click',()=>{const o=document.body.classList.toggle('menu-open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':''});
   $$('#nav a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded',false);document.body.style.overflow=''}));
 
