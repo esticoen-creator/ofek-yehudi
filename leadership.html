@@ -20,7 +20,7 @@
 :root{
   --navy-950:#08101F;--navy-900:#0B1426;--navy-800:#111E38;--navy-700:#1A2B4D;
   --line-dark:rgba(226,201,143,.18);
-  --gold:#C9A45C;--gold-soft:#E2C98F;--gold-deep:#9C7A3C;
+  --gold:#C9A45C;--gold-soft:#E2C98F;--gold-deep:#7A5E27;
   --cream:#F6F1E7;--cream-2:#EDE4D3;--ink:#16213A;--ink-soft:#4A5470;--wa:#25D366;
   --max:1520px;
   --gutter:clamp(16px,4vw,56px);
@@ -210,6 +210,8 @@ section{position:relative}
 .c-list svg{width:20px;height:20px;color:var(--gold-deep);flex-shrink:0}
 .c-list small{display:block;font-size:12px;color:var(--ink-soft);letter-spacing:.08em}
 .c-list span{font-size:18px}
+.contact-grid>*,.cta-grid>*,.join-grid>*,form.cf{min-width:0}
+.c-list a,.c-list div,.c-list span{min-width:0;overflow-wrap:anywhere}
 form.cf{background:#fff;padding:clamp(28px,4vw,52px);border:1px solid rgba(22,33,58,.08);box-shadow:0 30px 60px -40px rgba(22,33,58,.35)}
 .f-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .f{display:flex;flex-direction:column;margin-bottom:22px}
@@ -321,6 +323,9 @@ form.cf .btn:disabled{opacity:.6;cursor:wait}
   .hs-track{transform:none!important;overflow-x:auto}
 }
 </style>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>

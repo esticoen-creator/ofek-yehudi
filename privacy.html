@@ -19,7 +19,7 @@
 :root{
   --navy-950:#08101F;--navy-900:#0B1426;--navy-800:#111E38;--navy-700:#1A2B4D;
   --line-dark:rgba(226,201,143,.18);
-  --gold:#C9A45C;--gold-soft:#E2C98F;--gold-deep:#9C7A3C;
+  --gold:#C9A45C;--gold-soft:#E2C98F;--gold-deep:#7A5E27;
   --cream:#F6F1E7;--cream-2:#EDE4D3;--ink:#16213A;--ink-soft:#4A5470;--wa:#25D366;
   --max:1520px;
   --gutter:clamp(16px,4vw,56px);
@@ -163,10 +163,12 @@ section{position:relative}
 .tbl th{background:var(--navy-900);color:#fff;font-weight:700;font-size:14px}
 .tbl td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
 .tbl-wrap{overflow-x:auto}
-.contact-box{background:var(--navy-900);color:#E9EDF5;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px 32px;margin-top:10px}
+.contact-box{background:var(--navy-900);color:#E9EDF5;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px 32px;margin-top:10px}
 .contact-box small{display:block;font-size:12px;letter-spacing:.14em;color:var(--gold);margin-bottom:6px}
 .contact-box a,.contact-box span{color:#fff;text-decoration:none;font-size:17px}
 .contact-box a:hover{color:var(--gold-soft)}
+.contact-box a,.contact-box span{overflow-wrap:anywhere;min-width:0}
+.contact-box>*{min-width:0}
 .note{background:var(--cream-2);border-inline-start:3px solid var(--gold);padding:18px 22px;font-size:15px;margin:8px 0 18px}
 .note p:last-child{margin:0}
 .doc .demo-tag{color:var(--gold-deep);vertical-align:middle}
@@ -201,6 +203,9 @@ section{position:relative}
   .reveal{opacity:1;transform:none}
 }
 </style>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>

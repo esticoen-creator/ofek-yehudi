@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Accessibility Statement | Ofek Yehudi</title>
-<meta name="description" content="The Ofek Yehudi website accessibility statement: the accessibility level under Israeli Standard IS 5568, the adjustments made, known limitations and the accessibility coordinator’s details.">
+<meta name="description" content="The Ofek Yehudi website accessibility statement: the accessibility level under Israeli Standard IS 5568, the adjustments made, points to be aware of and the accessibility coordinator’s details.">
 <meta property="og:title" content="Accessibility Statement | Ofek Yehudi">
-<meta property="og:description" content="The Ofek Yehudi website accessibility statement: the accessibility level under Israeli Standard IS 5568, the adjustments made, known limitations and the accessibility coordinator’s details.">
+<meta property="og:description" content="The Ofek Yehudi website accessibility statement: the accessibility level under Israeli Standard IS 5568, the adjustments made, points to be aware of and the accessibility coordinator’s details.">
 <meta property="og:locale" content="en_US">
 <link rel="alternate" hreflang="he" href="../accessibility.html">
 <link rel="alternate" hreflang="en" href="accessibility.html">
@@ -20,7 +20,7 @@
 :root{
   --navy-950:#08101F;--navy-900:#0B1426;--navy-800:#111E38;--navy-700:#1A2B4D;
   --line-dark:rgba(226,201,143,.18);
-  --gold:#C9A45C;--gold-soft:#E2C98F;--gold-deep:#9C7A3C;
+  --gold:#C9A45C;--gold-soft:#E2C98F;--gold-deep:#7A5E27;
   --cream:#F6F1E7;--cream-2:#EDE4D3;--ink:#16213A;--ink-soft:#4A5470;--wa:#25D366;
   --max:1520px;
   --gutter:clamp(16px,4vw,56px);
@@ -161,10 +161,12 @@ section{position:relative}
 .tbl th{background:var(--navy-900);color:#fff;font-weight:700;font-size:14px}
 .tbl td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
 .tbl-wrap{overflow-x:auto}
-.contact-box{background:var(--navy-900);color:#E9EDF5;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px 32px;margin-top:10px}
+.contact-box{background:var(--navy-900);color:#E9EDF5;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px 32px;margin-top:10px}
 .contact-box small{display:block;font-size:12px;letter-spacing:.14em;color:var(--gold);margin-bottom:6px}
 .contact-box a,.contact-box span{color:#fff;text-decoration:none;font-size:17px}
 .contact-box a:hover{color:var(--gold-soft)}
+.contact-box a,.contact-box span{overflow-wrap:anywhere;min-width:0}
+.contact-box>*{min-width:0}
 .note{background:var(--cream-2);border-inline-start:3px solid var(--gold);padding:18px 22px;font-size:15px;margin:8px 0 18px}
 .note p:last-child{margin:0}
 .doc .demo-tag{color:var(--gold-deep);vertical-align:middle}
@@ -219,6 +221,9 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
 .draft a{color:inherit}
 @media (max-width:640px){.l-hero h1{font-size:clamp(32px,9.4vw,52px)}}
 </style>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -269,7 +274,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
   <p class="eyebrow reveal"><b>✦</b>Legal document</p>
   <h1 class="reveal d1" id="ah">Accessibility <span class="gold">statement</span></h1>
   <p class="lead reveal d2">Ofek Yehudi works to make sure that everyone can reach our content, lessons and activities, including people with disabilities. The site was built from the start with accessibility built into the code, not with an external plugin.</p>
-  <div class="l-meta reveal d3"><span>Last updated: 23.11.2026</span><span>Accessibility level: AA</span><span>Israeli Standard IS 5568</span></div>
+  <div class="l-meta reveal d3"><span>Last updated: 08.12.2026</span><span>Accessibility level: AA</span><span>Israeli Standard IS 5568</span></div>
   <p class="draft reveal d3">Draft – for approval before going live.</p>
   <p class="draft reveal d3"><span>This is an English translation. If it differs from the <a href="../accessibility.html" hreflang="he" lang="he">Hebrew version</a>, the Hebrew version prevails.</span></p>
 </section>
@@ -282,7 +287,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
       <li><a href="#a2"><b>02</b>The site’s accessibility level</a></li>
       <li><a href="#a3"><b>03</b>What we adapted on the site</a></li>
       <li><a href="#a4"><b>04</b>Using assistive technology</a></li>
-      <li><a href="#a5"><b>05</b>Known limitations</a></li>
+      <li><a href="#a5"><b>05</b>Points to be aware of</a></li>
       <li><a href="#a6"><b>06</b>Accessibility at activities and lectures</a></li>
       <li><a href="#a7"><b>07</b>Accessibility coordinator and requests</a></li>
     </ol>
@@ -292,11 +297,12 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
     <section id="a1" aria-labelledby="a1h">
       <h2 id="a1h"><i>01</i>Our commitment to accessibility</h2>
       <p>We believe that Torah, leadership and guidance toward marriage should be open to everyone. That is why we invest in making the site accessible, in accordance with the Israeli Equal Rights for Persons with Disabilities Law, 5758-1998, and the Equal Rights for Persons with Disabilities Regulations (Service Accessibility Adjustments), 5773-2013.</p>
+      <p>The site is operated by the Ofek Simcha Association (<span lang="he">עמותת ״אופק שמחה״</span>, Reg. No. 580452712), which operates under the name “Ofek Yehudi”. Registered address: 5 Aharon Brand Street, Jerusalem.</p>
     </section>
 
     <section id="a2" aria-labelledby="a2h">
       <h2 id="a2h"><i>02</i>The site’s accessibility level</h2>
-      <p>The site was adapted to the requirements of Israeli Standard IS 5568, which is based on the international Web Content Accessibility Guidelines WCAG 2.0, at level AA. While building it we also followed most of the WCAG 2.1 guidelines.</p>
+      <p>The site was adapted to the requirements of Israeli Standard IS 5568, which is based on the international Web Content Accessibility Guidelines WCAG 2.0, at level AA. While building it we also work to the WCAG 2.1 guidelines.</p>
       <div class="cards">
         <div class="card"><p class="k">Standard</p><b>IS 5568</b><span>Level AA, under regulation 35 of the accessibility regulations.</span></div>
         <div class="card"><p class="k">Browsers</p><b>Chrome, Safari, Edge, Firefox</b><span>Current versions, on desktop and mobile.</span></div>
@@ -348,15 +354,15 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
     </section>
 
     <section id="a5" aria-labelledby="a5h">
-      <h2 id="a5h"><i>05</i>Known limitations</h2>
-      <p>Despite our efforts, some parts of the site may not yet be fully accessible. These are the limitations we know of:</p>
+      <h2 id="a5h"><i>05</i>Points to be aware of</h2>
+      <p>A few things worth knowing:</p>
       <ul>
-        <li>Some of the lecture videos on YouTube do not have Hebrew subtitles yet. We are adding them gradually.</li>
+        <li>Some of the lecture videos on YouTube have Hebrew subtitles. If you need a transcript of a lesson or video, contact the accessibility coordinator (section 07).</li>
         <li>The lessons and videos are in Hebrew, and most of them do not have English subtitles.</li>
         <li>Testimonials received as voice recordings will be published on the site only with a written transcript.</li>
         <li>The digital course (Schoolers) and the donation page (Nedarim Plus) are operated by external providers. Their accessibility is their responsibility, and we are checking it with them.</li>
       </ul>
-      <p>If you run into a problem, we would be glad to hear about it (section 07). We address every request and fix issues as soon as possible.</p>
+      <p>If you run into a problem, we would be glad to hear about it (section 07). Every accessibility request is handled as a priority, and we fix issues as soon as possible.</p>
     </section>
 
     <section id="a6" aria-labelledby="a6h">
@@ -375,7 +381,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
         <div><small>Office phone</small><a href="tel:+97226518116" dir="ltr">+972-2-651-8116</a></div>
         <div><small>WhatsApp</small><a href="https://wa.me/972527773050" target="_blank" rel="noopener" dir="ltr">+972-52-777-3050</a></div>
       </div>
-      <p style="margin-top:18px">We will try to respond within 5 business days.</p>
+      <p style="margin-top:18px">We respond to accessibility requests within 5 business days.</p>
     </section>
   </article>
 </div>

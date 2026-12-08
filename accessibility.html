@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>הצהרת נגישות | אופק יהודי</title>
-<meta name="description" content="הצהרת הנגישות של אתר אופק יהודי: רמת הנגישות לפי ת״י 5568, ההתאמות שבוצעו, מגבלות ידועות ופרטי רכז הנגישות.">
+<meta name="description" content="הצהרת הנגישות של אתר אופק יהודי: רמת הנגישות לפי ת״י 5568, ההתאמות שבוצעו, נקודות לתשומת לב ופרטי רכז הנגישות.">
 <meta property="og:title" content="הצהרת נגישות | אופק יהודי">
-<meta property="og:description" content="הצהרת הנגישות של אתר אופק יהודי: רמת הנגישות לפי ת״י 5568, ההתאמות שבוצעו, מגבלות ידועות ופרטי רכז הנגישות.">
+<meta property="og:description" content="הצהרת הנגישות של אתר אופק יהודי: רמת הנגישות לפי ת״י 5568, ההתאמות שבוצעו, נקודות לתשומת לב ופרטי רכז הנגישות.">
 <meta property="og:locale" content="he_IL">
 <link rel="alternate" hreflang="en" href="en/accessibility.html">
 <meta name="theme-color" content="#0B1426">
@@ -19,7 +19,7 @@
 :root{
   --navy-950:#08101F;--navy-900:#0B1426;--navy-800:#111E38;--navy-700:#1A2B4D;
   --line-dark:rgba(226,201,143,.18);
-  --gold:#C9A45C;--gold-soft:#E2C98F;--gold-deep:#9C7A3C;
+  --gold:#C9A45C;--gold-soft:#E2C98F;--gold-deep:#7A5E27;
   --cream:#F6F1E7;--cream-2:#EDE4D3;--ink:#16213A;--ink-soft:#4A5470;--wa:#25D366;
   --max:1520px;
   --gutter:clamp(16px,4vw,56px);
@@ -163,10 +163,12 @@ section{position:relative}
 .tbl th{background:var(--navy-900);color:#fff;font-weight:700;font-size:14px}
 .tbl td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
 .tbl-wrap{overflow-x:auto}
-.contact-box{background:var(--navy-900);color:#E9EDF5;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px 32px;margin-top:10px}
+.contact-box{background:var(--navy-900);color:#E9EDF5;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px 32px;margin-top:10px}
 .contact-box small{display:block;font-size:12px;letter-spacing:.14em;color:var(--gold);margin-bottom:6px}
 .contact-box a,.contact-box span{color:#fff;text-decoration:none;font-size:17px}
 .contact-box a:hover{color:var(--gold-soft)}
+.contact-box a,.contact-box span{overflow-wrap:anywhere;min-width:0}
+.contact-box>*{min-width:0}
 .note{background:var(--cream-2);border-inline-start:3px solid var(--gold);padding:18px 22px;font-size:15px;margin:8px 0 18px}
 .note p:last-child{margin:0}
 .doc .demo-tag{color:var(--gold-deep);vertical-align:middle}
@@ -201,6 +203,9 @@ section{position:relative}
   .reveal{opacity:1;transform:none}
 }
 </style>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
@@ -251,7 +256,7 @@ section{position:relative}
   <p class="eyebrow reveal"><b>✦</b>מסמך משפטי</p>
   <h1 class="reveal d1" id="ah">הצהרת <span class="gold">נגישות</span></h1>
   <p class="lead reveal d2">אופק יהודי פועל כדי שכל אחד ואחת יוכלו להגיע לתכנים, לשיעורים ולפעילות שלנו, כולל אנשים עם מוגבלות. האתר נבנה מההתחלה עם נגישות מובנית בקוד, ולא בעזרת תוסף חיצוני.</p>
-  <div class="l-meta reveal d3"><span>עודכן לאחרונה: 23.11.2026</span><span>רמת נגישות: AA</span><span>תקן ישראלי ת״י 5568</span></div>
+  <div class="l-meta reveal d3"><span>עודכן לאחרונה: 08.12.2026</span><span>רמת נגישות: AA</span><span>תקן ישראלי ת״י 5568</span></div>
   <p class="draft reveal d3">טיוטה – לאישור לפני העלייה לאוויר.</p>
 </section>
 
@@ -263,7 +268,7 @@ section{position:relative}
       <li><a href="#a2"><b>02</b>רמת הנגישות באתר</a></li>
       <li><a href="#a3"><b>03</b>מה הותאם באתר</a></li>
       <li><a href="#a4"><b>04</b>שימוש עם טכנולוגיה מסייעת</a></li>
-      <li><a href="#a5"><b>05</b>מגבלות ידועות</a></li>
+      <li><a href="#a5"><b>05</b>נקודות לתשומת לב</a></li>
       <li><a href="#a6"><b>06</b>נגישות בפעילות ובהרצאות</a></li>
       <li><a href="#a7"><b>07</b>רכז נגישות ופניות</a></li>
     </ol>
@@ -273,11 +278,12 @@ section{position:relative}
     <section id="a1" aria-labelledby="a1h">
       <h2 id="a1h"><i>01</i>מחויבות לנגישות</h2>
       <p>אנחנו מאמינים שתורה, מנהיגות והכוונה לזוגיות צריכות להיות פתוחות לכולם. לכן אנחנו משקיעים בהנגשת האתר, בהתאם לחוק שוויון זכויות לאנשים עם מוגבלות, התשנ״ח־1998, ולתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג־2013.</p>
+      <p>האתר מופעל על ידי עמותת ״אופק שמחה״ (ע״ר 580452712), הפועלת בשם ״אופק יהודי״. הכתובת הרשומה: רחוב אהרון ברנד 5, ירושלים.</p>
     </section>
 
     <section id="a2" aria-labelledby="a2h">
       <h2 id="a2h"><i>02</i>רמת הנגישות באתר</h2>
-      <p>האתר הותאם לדרישות התקן הישראלי ת״י 5568, המבוסס על הנחיות הנגישות הבינלאומיות WCAG 2.0, ברמה AA. בבנייה הקפדנו גם על רוב ההנחיות של WCAG 2.1.</p>
+      <p>האתר הותאם לדרישות התקן הישראלי ת״י 5568, המבוסס על הנחיות הנגישות הבינלאומיות WCAG 2.0, ברמה AA. בבנייה אנחנו פועלים גם לפי הנחיות WCAG 2.1.</p>
       <div class="cards">
         <div class="card"><p class="k">תקן</p><b>ת״י 5568</b><span>רמה AA, לפי תקנה 35 לתקנות הנגישות.</span></div>
         <div class="card"><p class="k">דפדפנים</p><b>Chrome, Safari, Edge, Firefox</b><span>בגרסאות העדכניות, במחשב ובנייד.</span></div>
@@ -329,14 +335,14 @@ section{position:relative}
     </section>
 
     <section id="a5" aria-labelledby="a5h">
-      <h2 id="a5h"><i>05</i>מגבלות ידועות</h2>
-      <p>למרות המאמצים, ייתכן שיש באתר חלקים שעדיין לא הונגשו במלואם. אלה המגבלות שאנחנו מכירים:</p>
+      <h2 id="a5h"><i>05</i>נקודות לתשומת לב</h2>
+      <p>כמה דברים כדאי לדעת:</p>
       <ul>
-        <li>חלק מסרטוני ההרצאות ב־YouTube עדיין ללא כתוביות בעברית. אנחנו מוסיפים אותן בהדרגה.</li>
+        <li>בחלק מסרטוני ההרצאות ב־YouTube יש כתוביות בעברית. מי שזקוק לתמליל של שיעור או של סרטון מוזמן לפנות לרכז הנגישות (סעיף 07).</li>
         <li>עדויות שהתקבלו כהקלטות קוליות יפורסמו באתר רק עם תמלול כתוב.</li>
         <li>הקורס הדיגיטלי (Schoolers) ועמוד התרומה (נדרים פלוס) מופעלים על ידי ספקים חיצוניים. רמת הנגישות שלהם באחריותם, ואנחנו בודקים אותה מולם.</li>
       </ul>
-      <p>אם נתקלתם בבעיה, נשמח לשמוע (סעיף 07). אנחנו מתייחסים לכל פנייה ומתקנים בהקדם.</p>
+      <p>אם נתקלתם בבעיה, נשמח לשמוע (סעיף 07). כל פנייה בנושא נגישות מטופלת בעדיפות, ואנחנו מתקנים בהקדם.</p>
     </section>
 
     <section id="a6" aria-labelledby="a6h">
@@ -355,7 +361,7 @@ section{position:relative}
         <div><small>טלפון במשרד</small><a href="tel:+97226518116" dir="ltr">02-651-8116</a></div>
         <div><small>וואטסאפ</small><a href="https://wa.me/972527773050" target="_blank" rel="noopener" dir="ltr">052-777-3050</a></div>
       </div>
-      <p style="margin-top:18px">נשתדל לענות תוך 5 ימי עבודה.</p>
+      <p style="margin-top:18px">אנחנו עונים לפניות נגישות תוך 5 ימי עבודה.</p>
     </section>
   </article>
 </div>
