@@ -308,6 +308,8 @@ form.cf{background:#fff;padding:clamp(28px,4vw,52px);border:1px solid rgba(22,33
 .f-err a{color:inherit}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 form.cf .btn:disabled{opacity:.6;cursor:wait}
+form.cf [aria-invalid="true"]{border-color:#B3261E!important;box-shadow:0 0 0 1px #B3261E}
+.f-msg{display:block;color:#B3261E;font-size:13px;margin-top:6px}
 .req-note{font-size:13px;color:var(--ink-soft);margin:0 0 14px}
 
 /* ---------- footer ---------- */
@@ -466,6 +468,8 @@ p,li,blockquote,figcaption,label,input,select,textarea,.acc-panel,.c-list span,.
   .reveal{opacity:1;transform:none}
   .wordfx span{color:var(--ink)}
 }
+:where(img[width][height]){height:auto}
+[hidden]{display:none!important}
 </style>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -560,7 +564,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,.acc-panel,.c-list span,.
 <section class="sec dark" id="rabbi" aria-labelledby="rabbi-h" style="background:var(--navy-800)">
   <div class="wrap rabbi">
     <figure class="rabbi-img reveal" style="margin:0">
-      <img src="../assets/img/rabbi-portrait.jpg" alt="Rabbi Yosef Malka" loading="lazy">
+      <img width="896" height="1200" src="../assets/img/rabbi-portrait.webp" alt="Rabbi Yosef Malka" loading="lazy">
     </figure>
     <div class="rabbi-txt">
       <p class="eyebrow"><b>01</b>Who leads the way</p>
@@ -591,7 +595,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,.acc-panel,.c-list span,.
       <div class="stat reveal d2"><b data-count="50">0</b><span>strengthening days and events every month</span></div>
     </div>
     <figure class="about-img reveal" style="margin:0">
-      <img src="../assets/img/soldiers-talk.jpg" alt="Rabbi Yosef Malka talking with soldiers in the field" loading="lazy" data-parallax>
+      <img width="1800" height="1200" src="../assets/img/soldiers-talk.webp" alt="Rabbi Yosef Malka talking with soldiers in the field" loading="lazy" data-parallax>
       <figcaption>A strengthening talk with combat soldiers · 2024</figcaption>
     </figure>
   </div>
@@ -641,12 +645,12 @@ p,li,blockquote,figcaption,label,input,select,textarea,.acc-panel,.c-list span,.
         </div>
       </div>
       <div class="prog-visual" aria-hidden="true">
-        <img class="show" src="../assets/img/youth-lecture.jpg" alt="" loading="lazy">
-        <img src="../assets/img/base-netting.jpg" alt="" loading="lazy">
-        <img src="../assets/img/base-tent.jpg" alt="" loading="lazy">
-        <img src="../assets/img/beit-midrash.jpg" alt="" loading="lazy">
-        <img src="../assets/img/classroom.jpg" alt="" loading="lazy">
-        <img src="../assets/img/lecture-hall.jpg" alt="" loading="lazy">
+        <img width="1800" height="1012" class="show" src="../assets/img/youth-lecture.webp" alt="" loading="lazy">
+        <img width="1800" height="1350" src="../assets/img/base-netting.webp" alt="" loading="lazy">
+        <img width="1800" height="1199" src="../assets/img/base-tent.webp" alt="" loading="lazy">
+        <img width="1800" height="1012" src="../assets/img/beit-midrash.webp" alt="" loading="lazy">
+        <img width="1800" height="934" src="../assets/img/classroom.webp" alt="" loading="lazy">
+        <img width="1800" height="1198" src="../assets/img/lecture-hall.webp" alt="" loading="lazy">
       </div>
     </div>
   </div>
@@ -657,7 +661,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,.acc-panel,.c-list span,.
   <svg class="mz-rose" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#9C7A3C" stroke-width=".3"><circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="38"/><path d="M50 2v96M2 50h96M16 16l68 68M84 16 16 84"/></g><path d="M50 6 56 44 94 50 56 56 50 94 44 56 6 50 44 44Z" fill="#9C7A3C"/></svg>
   <div class="wrap">
     <div class="mz-top">
-      <img src="../assets/img/matzpen-logo.png" alt="HaMatzpen course logo" loading="lazy">
+      <img width="656" height="700" src="../assets/img/matzpen-logo.webp" alt="HaMatzpen course logo" loading="lazy">
       <div>
         <p class="eyebrow" style="color:var(--gold-deep)"><b>04</b>The Matzpen course</p>
         <h2 id="mz-h" class="h-l reveal">The path to a marriage that is <span style="color:var(--gold-deep)">stable and right for you.</span></h2>
@@ -749,6 +753,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,.acc-panel,.c-list span,.
         <button id="tNext" aria-label="Previous testimonial"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <span class="t-count" id="tCount" aria-live="polite">01 / 03</span>
         <button id="tPrev" aria-label="Next testimonial"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <button id="tPause" type="button" aria-label="Pause automatic testimonial rotation" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
       </div>
     </div>
     <div class="t-stage" id="tStage">
@@ -770,7 +775,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,.acc-panel,.c-list span,.
 
 <!-- 07 DONATE -->
 <section class="sec donate" id="donate" aria-labelledby="don-h">
-  <img src="../assets/img/base-tent.jpg" alt="" loading="lazy">
+  <img width="1800" height="1199" src="../assets/img/base-tent.webp" alt="" loading="lazy">
   <div class="wrap don-grid">
     <div>
       <p class="eyebrow"><b>07</b>Partners on the way</p>
@@ -934,7 +939,12 @@ p,li,blockquote,figcaption,label,input,select,textarea,.acc-panel,.c-list span,.
   const cards=$$('.t-card'), cnt=$('#tCount'); let ti=0, timer;
   const go=n=>{cards[ti].classList.remove('on');ti=(n+cards.length)%cards.length;cards[ti].classList.add('on');cnt.textContent=`${String(ti+1).padStart(2,'0')} / ${String(cards.length).padStart(2,'0')}`};
   $('#tPrev').addEventListener('click',()=>{go(ti+1);reset()}); $('#tNext').addEventListener('click',()=>{go(ti-1);reset()});
-  const reset=()=>{clearInterval(timer);if(!reduce)timer=setInterval(()=>go(ti+1),7000)}; reset();
+  let tPaused=false;
+  const reset=()=>{clearInterval(timer);if(!reduce&&!tPaused)timer=setInterval(()=>go(ti+1),7000)}; reset();
+  const tp=$('#tPause'),ICON_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2"/></svg>',ICON_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
+  if(reduce){tPaused=true;tp.setAttribute('aria-pressed','true');tp.setAttribute('aria-label','Resume automatic testimonial rotation');tp.innerHTML=ICON_PLAY}
+  tp.addEventListener('click',()=>{tPaused=!tPaused;tp.setAttribute('aria-pressed',tPaused);tp.setAttribute('aria-label',tPaused?'Resume automatic testimonial rotation':'Pause automatic testimonial rotation');tp.innerHTML=tPaused?ICON_PLAY:ICON_PAUSE;reset()});
+  const tst=$('#tStage');['mouseenter','focusin'].forEach(ev=>tst.addEventListener(ev,()=>clearInterval(timer)));['mouseleave','focusout'].forEach(ev=>tst.addEventListener(ev,reset));
 
   // form topic logic
   const form=$('#cf'), extra=$('#f-extra'), track=$('#f-track');
@@ -949,8 +959,15 @@ p,li,blockquote,figcaption,label,input,select,textarea,.acc-panel,.c-list span,.
     fetch(FORM_URL,{method:'POST',body:d}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;f.reset();if(after)after();ok.classList.add('show')})
       .catch(()=>er.classList.add('show')).finally(()=>{btn.disabled=false;btn.removeAttribute('aria-busy')})};
   form.addEventListener('submit',e=>{e.preventDefault();
-    const bad=$$('[required]',form).filter(i=>i.type==='checkbox'?!i.checked:!i.value.trim());
-    $$('[required]',form).forEach(i=>i.setAttribute('aria-invalid',bad.includes(i)));
+    const msgs={req:'This field is required',phone:'This phone number does not look right',mail:'This email address does not look right',consent:'Please confirm to continue'};
+    const digits=v=>v.replace(/\D/g,'').length, phoneOk=v=>/^[\d\s\-+().]+$/.test(v)&&digits(v)>=9&&digits(v)<=15, mailOk=v=>/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v);
+    const setMsg=(i,t)=>{const id=(i.id||i.name)+'-msg';let m=document.getElementById(id);if(!m){if(!t)return;m=document.createElement('span');m.id=id;m.className='f-msg';m.setAttribute('role','alert');if(i.type==='checkbox')i.closest('label').after(m);else i.parentElement.appendChild(m);i.setAttribute('aria-describedby',id)}m.textContent=t||''};
+    const bad=[];
+    $$('input,select,textarea',form).forEach(i=>{if(!i.name||i.closest('[hidden]')||i.closest('.hp'))return;const v=i.type==='checkbox'?i.checked:i.value.trim();let t='';
+      if(i.required&&(i.type==='checkbox'?!v:!v))t=i.type==='checkbox'?msgs.consent:msgs.req;
+      else if(i.name==='phone'&&v&&!phoneOk(v))t=msgs.phone;
+      else if(i.name==='email'&&v&&!mailOk(v))t=msgs.mail;
+      i.setAttribute('aria-invalid',!!t);setMsg(i,t);if(t)bad.push(i)});
     if(bad.length){bad[0].focus();return}
     send(form,syncTopic);
   });

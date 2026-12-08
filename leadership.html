@@ -228,6 +228,8 @@ form.cf{background:#fff;padding:clamp(28px,4vw,52px);border:1px solid rgba(22,33
 .f-err a{color:inherit}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 form.cf .btn:disabled{opacity:.6;cursor:wait}
+form.cf [aria-invalid="true"]{border-color:#B3261E!important;box-shadow:0 0 0 1px #B3261E}
+.f-msg{display:block;color:#B3261E;font-size:13px;margin-top:6px}
 .req-note{font-size:13px;color:var(--ink-soft);margin:0 0 14px}
 
 /* ---------- featured article + reader ---------- */
@@ -323,6 +325,7 @@ form.cf .btn:disabled{opacity:.6;cursor:wait}
   .hs{height:auto!important}.hs-stage{position:relative;height:auto;padding-block:88px}
   .hs-track{transform:none!important;overflow-x:auto}
 }
+:where(img[width][height]){height:auto}
 </style>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -437,13 +440,13 @@ form.cf .btn:disabled{opacity:.6;cursor:wait}
     </div>
     <div class="hs-bar" aria-hidden="true"><i id="hsBar"></i></div>
     <div class="hs-track" id="hsTrack">
-      <article class="pcard" tabindex="0"><img src="assets/img/base-netting.jpg" alt="" loading="lazy"><span class="n">01</span><span class="tag">צבא</span><h3>שיעורי חיזוק בבסיסים צבאיים</h3><p>למעלה מעשרים שנה של שיעורים ושיחות חיזוק בבסיסים, ובמיוחד בתקופות של מבצעים ומלחמה.</p></article>
-      <article class="pcard" tabindex="0"><img src="assets/img/rabbi-hug.jpg" alt="" loading="lazy"><span class="n">02</span><span class="tag">צבא</span><h3>ליווי חיילים בודדים</h3><p>שיתוף פעולה ייחודי עם חיילי ״נצח יהודה״ – דירות, סופי שבוע משותפים וליווי רוחני ומקצועי.</p></article>
-      <article class="pcard" tabindex="0"><img src="assets/img/youth-lecture.jpg" alt="" loading="lazy"><span class="n">03</span><span class="tag">לימוד</span><h3>בית מדרש לצעירים</h3><p>שיעורים ולימוד ערב לבוגרי צבא בשיתוף עמותת ״נצח יהודה״, ושיתופי פעולה עם קבוצות סטודנטים.</p></article>
-      <article class="pcard" tabindex="0"><img src="assets/img/classroom.jpg" alt="" loading="lazy"><span class="n">04</span><span class="tag">סדנאות</span><h3>סדנאות לסטודנטים ובוגרי צבא</h3><p>סדנאות מגוונות עם כלים פרקטיים לחיים – במרכז ירושלים ובעמק רפאים.</p></article>
-      <article class="pcard" tabindex="0"><img src="assets/img/soldiers-talk.jpg" alt="" loading="lazy"><span class="n">05</span><span class="tag">מנהיגות</span><h3>תוכנית מלגות לצעירים</h3><p>תוכנית מנהיגות והעצמה אישית, עם מלגות לבוגרי צבא ולסטודנטים.</p></article>
-      <article class="pcard" tabindex="0"><img src="assets/img/beit-midrash.jpg" alt="" loading="lazy"><span class="n">06</span><span class="tag">לימוד</span><h3>כולל אברכים</h3><p>הכשרת אברכים בלימודי הלכה וידיעת הש״ס, ולימוד בחברותות בשיתוף בתי מדרש שונים.</p></article>
-      <article class="pcard" tabindex="0"><img src="assets/img/lecture-hall.jpg" alt="" loading="lazy"><span class="n">07</span><span class="tag">בית וחינוך</span><h3>סדנאות זוגיות וחינוך</h3><p>הדרכה מקיפה ומקצועית לזוגות צעירים ב״קבוצות בוטיק״ – ביסודות הבית היהודי ובחינוך הילדים.</p></article>
+      <article class="pcard" tabindex="0"><img width="1800" height="1350" src="assets/img/base-netting.webp" alt="" loading="lazy"><span class="n">01</span><span class="tag">צבא</span><h3>שיעורי חיזוק בבסיסים צבאיים</h3><p>למעלה מעשרים שנה של שיעורים ושיחות חיזוק בבסיסים, ובמיוחד בתקופות של מבצעים ומלחמה.</p></article>
+      <article class="pcard" tabindex="0"><img width="1800" height="1200" src="assets/img/rabbi-hug.webp" alt="" loading="lazy"><span class="n">02</span><span class="tag">צבא</span><h3>ליווי חיילים בודדים</h3><p>שיתוף פעולה ייחודי עם חיילי ״נצח יהודה״ – דירות, סופי שבוע משותפים וליווי רוחני ומקצועי.</p></article>
+      <article class="pcard" tabindex="0"><img width="1800" height="1012" src="assets/img/youth-lecture.webp" alt="" loading="lazy"><span class="n">03</span><span class="tag">לימוד</span><h3>בית מדרש לצעירים</h3><p>שיעורים ולימוד ערב לבוגרי צבא בשיתוף עמותת ״נצח יהודה״, ושיתופי פעולה עם קבוצות סטודנטים.</p></article>
+      <article class="pcard" tabindex="0"><img width="1800" height="934" src="assets/img/classroom.webp" alt="" loading="lazy"><span class="n">04</span><span class="tag">סדנאות</span><h3>סדנאות לסטודנטים ובוגרי צבא</h3><p>סדנאות מגוונות עם כלים פרקטיים לחיים – במרכז ירושלים ובעמק רפאים.</p></article>
+      <article class="pcard" tabindex="0"><img width="1800" height="1200" src="assets/img/soldiers-talk.webp" alt="" loading="lazy"><span class="n">05</span><span class="tag">מנהיגות</span><h3>תוכנית מלגות לצעירים</h3><p>תוכנית מנהיגות והעצמה אישית, עם מלגות לבוגרי צבא ולסטודנטים.</p></article>
+      <article class="pcard" tabindex="0"><img width="1800" height="1012" src="assets/img/beit-midrash.webp" alt="" loading="lazy"><span class="n">06</span><span class="tag">לימוד</span><h3>כולל אברכים</h3><p>הכשרת אברכים בלימודי הלכה וידיעת הש״ס, ולימוד בחברותות בשיתוף בתי מדרש שונים.</p></article>
+      <article class="pcard" tabindex="0"><img width="1800" height="1198" src="assets/img/lecture-hall.webp" alt="" loading="lazy"><span class="n">07</span><span class="tag">בית וחינוך</span><h3>סדנאות זוגיות וחינוך</h3><p>הדרכה מקיפה ומקצועית לזוגות צעירים ב״קבוצות בוטיק״ – ביסודות הבית היהודי ובחינוך הילדים.</p></article>
       <article class="pcard end"><span class="tag" style="color:var(--navy-900)">רוצים אותנו אצלכם?</span><div><h3>נבנה יחד תוכנית שמתאימה בדיוק לקהל שלכם.</h3><p style="margin:14px 0 26px">הרצאה חד־פעמית, סדרת מפגשים או יום חיזוק – בבסיס, במוסד או בקהילה.</p><a class="btn btn-ink" href="#book">להזמנת הרצאה <svg><use href="#i-arrow"/></svg></a></div></article>
     </div>
   </div>
@@ -514,7 +517,7 @@ form.cf .btn:disabled{opacity:.6;cursor:wait}
 <!-- ARTICLE -->
 <section class="sec" id="article" aria-labelledby="ft-h" style="background:var(--cream-2)">
   <div class="wrap feat-art">
-    <figure class="fa-img reveal" style="margin:0"><img src="assets/img/rabbi-speaking-2.jpg" alt="הרב יוסף מלכה בשיחה" loading="lazy"></figure>
+    <figure class="fa-img reveal" style="margin:0"><img width="1200" height="1800" src="assets/img/rabbi-speaking-2.webp" alt="הרב יוסף מלכה בשיחה" loading="lazy"></figure>
     <div>
       <p class="eyebrow" style="color:var(--gold-deep)"><b>07</b>מאמר מאת הרב</p>
       <h2 id="ft-h" class="h-l reveal">הסתכלות יהודית <span style="color:var(--gold-deep)">על אתגרי החיים.</span></h2>
@@ -689,8 +692,15 @@ form.cf .btn:disabled{opacity:.6;cursor:wait}
     fetch(FORM_URL,{method:'POST',body:d}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;f.reset();if(after)after();ok.classList.add('show')})
       .catch(()=>er.classList.add('show')).finally(()=>{btn.disabled=false;btn.removeAttribute('aria-busy')})};
   form.addEventListener('submit',e=>{e.preventDefault();
-    const bad=$$('[required]',form).filter(i=>i.type==='checkbox'?!i.checked:!i.value.trim());
-    $$('[required]',form).forEach(i=>i.setAttribute('aria-invalid',bad.includes(i)));
+    const msgs={req:'שדה חובה',phone:'מספר הטלפון לא נראה תקין',mail:'כתובת המייל לא נראית תקינה',consent:'יש לאשר כדי להמשיך'};
+    const digits=v=>v.replace(/\D/g,'').length, phoneOk=v=>/^[\d\s\-+().]+$/.test(v)&&digits(v)>=9&&digits(v)<=15, mailOk=v=>/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v);
+    const setMsg=(i,t)=>{const id=(i.id||i.name)+'-msg';let m=document.getElementById(id);if(!m){if(!t)return;m=document.createElement('span');m.id=id;m.className='f-msg';m.setAttribute('role','alert');if(i.type==='checkbox')i.closest('label').after(m);else i.parentElement.appendChild(m);i.setAttribute('aria-describedby',id)}m.textContent=t||''};
+    const bad=[];
+    $$('input,select,textarea',form).forEach(i=>{if(!i.name||i.closest('[hidden]')||i.closest('.hp'))return;const v=i.type==='checkbox'?i.checked:i.value.trim();let t='';
+      if(i.required&&(i.type==='checkbox'?!v:!v))t=i.type==='checkbox'?msgs.consent:msgs.req;
+      else if(i.name==='phone'&&v&&!phoneOk(v))t=msgs.phone;
+      else if(i.name==='email'&&v&&!mailOk(v))t=msgs.mail;
+      i.setAttribute('aria-invalid',!!t);setMsg(i,t);if(t)bad.push(i)});
     if(bad.length){bad[0].focus();return}
     send(form);
   });

@@ -282,6 +282,8 @@ form.cf{background:#fff;padding:clamp(28px,4vw,52px);border:1px solid rgba(22,33
 .f-err a{color:inherit}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 form.cf .btn:disabled{opacity:.6;cursor:wait}
+form.cf [aria-invalid="true"]{border-color:#B3261E!important;box-shadow:0 0 0 1px #B3261E}
+.f-msg{display:block;color:#B3261E;font-size:13px;margin-top:6px}
 .req-note{font-size:13px;color:var(--ink-soft);margin:0 0 14px}
 
 /* footer + floating */
@@ -373,6 +375,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
 .r-close{float:right}
 .q-row span{font-size:clamp(24px,3.4vw,52px)}
 @media (max-width:900px){.lb-img::after{inset:12px 10px -12px -10px}.q-row span{font-size:clamp(20px,6vw,30px)}}
+:where(img[width][height]){height:auto}
 </style>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -448,7 +451,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
   <div class="m-grid">
     <div>
       <nav class="crumbs reveal" aria-label="Breadcrumbs"><a href="./">Home</a><span aria-hidden="true">/</span><span aria-current="page">HaMatzpen course</span></nav>
-      <img class="m-logo reveal" src="../assets/img/matzpen-logo.png" alt="HaMatzpen course logo">
+      <img width="656" height="700" class="m-logo reveal" src="../assets/img/matzpen-logo.webp" alt="HaMatzpen course logo">
       <h1 id="mh" class="h-xl reveal d1"><span>Find your</span><span class="o">direction.</span><span class="gd">Choose right.</span></h1>
       <p class="lead reveal d2">Rabbi Yosef Malka’s “HaMatzpen” (The Compass) model is a marriage-preparation program for single men and women – for meetings, for dates and for making the right choice before the wedding, on the way to a stable, well-matched marriage.</p>
       <div class="m-btns reveal d3">
@@ -570,7 +573,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
 <!-- LED BY -->
 <section class="sec" aria-labelledby="lb-h" style="background:var(--cream-2)">
   <div class="wrap lead-by">
-    <figure class="lb-img reveal" style="margin:0"><img src="../assets/img/rabbi-speaking.jpg" alt="Rabbi Yosef Malka explaining during a conversation outdoors" loading="lazy"></figure>
+    <figure class="lb-img reveal" style="margin:0"><img width="1200" height="1800" src="../assets/img/rabbi-speaking.webp" alt="Rabbi Yosef Malka explaining during a conversation outdoors" loading="lazy"></figure>
     <div>
       <p class="eyebrow"><b>05</b>Course leader</p>
       <h2 id="lb-h" class="h-l reveal">Rabbi Yosef <span class="gd">Malka.</span></h2>
@@ -691,7 +694,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
       <p class="eyebrow"><b>08</b>Questions and answers</p>
       <h2 id="fq-h" class="h-l reveal">Everything <span class="gd">you wanted to ask.</span></h2>
       <span class="demo-tag" style="margin-top:24px">Sample answers – to be confirmed with the Rabbi</span>
-      <figure class="faq-img reveal d1" style="margin:36px 0 0"><img src="../assets/img/rabbi-bench.jpg" alt="Rabbi Yosef Malka in a personal conversation on a bench" loading="lazy"></figure>
+      <figure class="faq-img reveal d1" style="margin:36px 0 0"><img width="1200" height="1800" src="../assets/img/rabbi-bench.webp" alt="Rabbi Yosef Malka in a personal conversation on a bench" loading="lazy"></figure>
     </div>
     <div class="faq reveal d1">
       <details open><summary>Who is the course for?<i aria-hidden="true"></i></summary><p>For single men and women who want to prepare well for the dating stage, for those who are already dating, and for anyone facing a decision who wants to choose with clarity.</p></details>
@@ -831,8 +834,15 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
     fetch(FORM_URL,{method:'POST',body:d}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;f.reset();if(after)after();ok.classList.add('show')})
       .catch(()=>er.classList.add('show')).finally(()=>{btn.disabled=false;btn.removeAttribute('aria-busy')})};
   form.addEventListener('submit',e=>{e.preventDefault();
-    const bad=$$('[required]',form).filter(i=>i.type==='checkbox'?!i.checked:!i.value.trim());
-    $$('[required]',form).forEach(i=>i.setAttribute('aria-invalid',bad.includes(i)));
+    const msgs={req:'This field is required',phone:'This phone number does not look right',mail:'This email address does not look right',consent:'Please confirm to continue'};
+    const digits=v=>v.replace(/\D/g,'').length, phoneOk=v=>/^[\d\s\-+().]+$/.test(v)&&digits(v)>=9&&digits(v)<=15, mailOk=v=>/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v);
+    const setMsg=(i,t)=>{const id=(i.id||i.name)+'-msg';let m=document.getElementById(id);if(!m){if(!t)return;m=document.createElement('span');m.id=id;m.className='f-msg';m.setAttribute('role','alert');if(i.type==='checkbox')i.closest('label').after(m);else i.parentElement.appendChild(m);i.setAttribute('aria-describedby',id)}m.textContent=t||''};
+    const bad=[];
+    $$('input,select,textarea',form).forEach(i=>{if(!i.name||i.closest('[hidden]')||i.closest('.hp'))return;const v=i.type==='checkbox'?i.checked:i.value.trim();let t='';
+      if(i.required&&(i.type==='checkbox'?!v:!v))t=i.type==='checkbox'?msgs.consent:msgs.req;
+      else if(i.name==='phone'&&v&&!phoneOk(v))t=msgs.phone;
+      else if(i.name==='email'&&v&&!mailOk(v))t=msgs.mail;
+      i.setAttribute('aria-invalid',!!t);setMsg(i,t);if(t)bad.push(i)});
     if(bad.length){bad[0].focus();return}
     send(form);
   });

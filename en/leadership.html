@@ -229,6 +229,8 @@ form.cf{background:#fff;padding:clamp(28px,4vw,52px);border:1px solid rgba(22,33
 .f-err a{color:inherit}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 form.cf .btn:disabled{opacity:.6;cursor:wait}
+form.cf [aria-invalid="true"]{border-color:#B3261E!important;box-shadow:0 0 0 1px #B3261E}
+.f-msg{display:block;color:#B3261E;font-size:13px;margin-top:6px}
 .req-note{font-size:13px;color:var(--ink-soft);margin:0 0 14px}
 
 /* ---------- featured article + reader ---------- */
@@ -352,6 +354,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
 .topics b{font-size:clamp(17px,1.4vw,21px)}
 .val h3{font-size:clamp(24px,3vw,46px)}
 .pcard .tag,.step b,.val b{font-family:"Tel Aviv",system-ui,sans-serif}
+:where(img[width][height]){height:auto}
 </style>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -466,13 +469,13 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
     </div>
     <div class="hs-bar" aria-hidden="true"><i id="hsBar"></i></div>
     <div class="hs-track" id="hsTrack">
-      <article class="pcard" tabindex="0"><img src="../assets/img/base-netting.jpg" alt="" loading="lazy"><span class="n">01</span><span class="tag">Army</span><h3>Classes on army bases</h3><p>More than twenty years of classes and talks on army bases, especially during military operations and war.</p></article>
-      <article class="pcard" tabindex="0"><img src="../assets/img/rabbi-hug.jpg" alt="" loading="lazy"><span class="n">02</span><span class="tag">Army</span><h3>Support for lone soldiers</h3><p>A unique partnership with the soldiers of Netzach Yehuda – apartments, shared weekends and spiritual and practical support.</p></article>
-      <article class="pcard" tabindex="0"><img src="../assets/img/youth-lecture.jpg" alt="" loading="lazy"><span class="n">03</span><span class="tag">Study</span><h3>Beit midrash for young adults</h3><p>Evening classes and study for IDF veterans together with the Netzach Yehuda association, and partnerships with student groups.</p></article>
-      <article class="pcard" tabindex="0"><img src="../assets/img/classroom.jpg" alt="" loading="lazy"><span class="n">04</span><span class="tag">Workshops</span><h3>Workshops for students and IDF veterans</h3><p>A wide range of workshops with practical tools for life – in central Jerusalem and in Emek Refaim.</p></article>
-      <article class="pcard" tabindex="0"><img src="../assets/img/soldiers-talk.jpg" alt="" loading="lazy"><span class="n">05</span><span class="tag">Leadership</span><h3>Scholarship program for young adults</h3><p>A leadership and personal growth program, with scholarships for IDF veterans and students.</p></article>
-      <article class="pcard" tabindex="0"><img src="../assets/img/beit-midrash.jpg" alt="" loading="lazy"><span class="n">06</span><span class="tag">Study</span><h3>Kollel for avrechim</h3><p>Training avrechim in halacha and in knowledge of the Talmud, with chavruta study in partnership with several batei midrash.</p></article>
-      <article class="pcard" tabindex="0"><img src="../assets/img/lecture-hall.jpg" alt="" loading="lazy"><span class="n">07</span><span class="tag">Home &amp; education</span><h3>Marriage and parenting workshops</h3><p>Thorough, professional guidance for young couples in small “boutique groups” – on the foundations of the Jewish home and on raising children.</p></article>
+      <article class="pcard" tabindex="0"><img width="1800" height="1350" src="../assets/img/base-netting.webp" alt="" loading="lazy"><span class="n">01</span><span class="tag">Army</span><h3>Classes on army bases</h3><p>More than twenty years of classes and talks on army bases, especially during military operations and war.</p></article>
+      <article class="pcard" tabindex="0"><img width="1800" height="1200" src="../assets/img/rabbi-hug.webp" alt="" loading="lazy"><span class="n">02</span><span class="tag">Army</span><h3>Support for lone soldiers</h3><p>A unique partnership with the soldiers of Netzach Yehuda – apartments, shared weekends and spiritual and practical support.</p></article>
+      <article class="pcard" tabindex="0"><img width="1800" height="1012" src="../assets/img/youth-lecture.webp" alt="" loading="lazy"><span class="n">03</span><span class="tag">Study</span><h3>Beit midrash for young adults</h3><p>Evening classes and study for IDF veterans together with the Netzach Yehuda association, and partnerships with student groups.</p></article>
+      <article class="pcard" tabindex="0"><img width="1800" height="934" src="../assets/img/classroom.webp" alt="" loading="lazy"><span class="n">04</span><span class="tag">Workshops</span><h3>Workshops for students and IDF veterans</h3><p>A wide range of workshops with practical tools for life – in central Jerusalem and in Emek Refaim.</p></article>
+      <article class="pcard" tabindex="0"><img width="1800" height="1200" src="../assets/img/soldiers-talk.webp" alt="" loading="lazy"><span class="n">05</span><span class="tag">Leadership</span><h3>Scholarship program for young adults</h3><p>A leadership and personal growth program, with scholarships for IDF veterans and students.</p></article>
+      <article class="pcard" tabindex="0"><img width="1800" height="1012" src="../assets/img/beit-midrash.webp" alt="" loading="lazy"><span class="n">06</span><span class="tag">Study</span><h3>Kollel for avrechim</h3><p>Training avrechim in halacha and in knowledge of the Talmud, with chavruta study in partnership with several batei midrash.</p></article>
+      <article class="pcard" tabindex="0"><img width="1800" height="1198" src="../assets/img/lecture-hall.webp" alt="" loading="lazy"><span class="n">07</span><span class="tag">Home &amp; education</span><h3>Marriage and parenting workshops</h3><p>Thorough, professional guidance for young couples in small “boutique groups” – on the foundations of the Jewish home and on raising children.</p></article>
       <article class="pcard end"><span class="tag" style="color:var(--navy-900)">Want us to come to you?</span><div><h3>Let’s build a program that fits your audience exactly.</h3><p style="margin:14px 0 26px">A one-time lecture, a series of sessions or a day of strengthening – on base, at your institution or in your community.</p><a class="btn btn-ink" href="#book">Book a lecture <svg><use href="#i-arrow"/></svg></a></div></article>
     </div>
   </div>
@@ -543,7 +546,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
 <!-- ARTICLE -->
 <section class="sec" id="article" aria-labelledby="ft-h" style="background:var(--cream-2)">
   <div class="wrap feat-art">
-    <figure class="fa-img reveal" style="margin:0"><img src="../assets/img/rabbi-speaking-2.jpg" alt="Rabbi Yosef Malka in conversation" loading="lazy"></figure>
+    <figure class="fa-img reveal" style="margin:0"><img width="1200" height="1800" src="../assets/img/rabbi-speaking-2.webp" alt="Rabbi Yosef Malka in conversation" loading="lazy"></figure>
     <div>
       <p class="eyebrow" style="color:var(--gold-deep)"><b>07</b>An article by the Rabbi</p>
       <h2 id="ft-h" class="h-l reveal">A Jewish view <span style="color:var(--gold-deep)">of life’s challenges.</span></h2>
@@ -718,8 +721,15 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
     fetch(FORM_URL,{method:'POST',body:d}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;f.reset();if(after)after();ok.classList.add('show')})
       .catch(()=>er.classList.add('show')).finally(()=>{btn.disabled=false;btn.removeAttribute('aria-busy')})};
   form.addEventListener('submit',e=>{e.preventDefault();
-    const bad=$$('[required]',form).filter(i=>i.type==='checkbox'?!i.checked:!i.value.trim());
-    $$('[required]',form).forEach(i=>i.setAttribute('aria-invalid',bad.includes(i)));
+    const msgs={req:'This field is required',phone:'This phone number does not look right',mail:'This email address does not look right',consent:'Please confirm to continue'};
+    const digits=v=>v.replace(/\D/g,'').length, phoneOk=v=>/^[\d\s\-+().]+$/.test(v)&&digits(v)>=9&&digits(v)<=15, mailOk=v=>/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v);
+    const setMsg=(i,t)=>{const id=(i.id||i.name)+'-msg';let m=document.getElementById(id);if(!m){if(!t)return;m=document.createElement('span');m.id=id;m.className='f-msg';m.setAttribute('role','alert');if(i.type==='checkbox')i.closest('label').after(m);else i.parentElement.appendChild(m);i.setAttribute('aria-describedby',id)}m.textContent=t||''};
+    const bad=[];
+    $$('input,select,textarea',form).forEach(i=>{if(!i.name||i.closest('[hidden]')||i.closest('.hp'))return;const v=i.type==='checkbox'?i.checked:i.value.trim();let t='';
+      if(i.required&&(i.type==='checkbox'?!v:!v))t=i.type==='checkbox'?msgs.consent:msgs.req;
+      else if(i.name==='phone'&&v&&!phoneOk(v))t=msgs.phone;
+      else if(i.name==='email'&&v&&!mailOk(v))t=msgs.mail;
+      i.setAttribute('aria-invalid',!!t);setMsg(i,t);if(t)bad.push(i)});
     if(bad.length){bad[0].focus();return}
     send(form);
   });

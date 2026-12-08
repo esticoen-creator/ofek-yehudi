@@ -281,6 +281,8 @@ form.cf{background:#fff;padding:clamp(28px,4vw,52px);border:1px solid rgba(22,33
 .f-err a{color:inherit}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 form.cf .btn:disabled{opacity:.6;cursor:wait}
+form.cf [aria-invalid="true"]{border-color:#B3261E!important;box-shadow:0 0 0 1px #B3261E}
+.f-msg{display:block;color:#B3261E;font-size:13px;margin-top:6px}
 .req-note{font-size:13px;color:var(--ink-soft);margin:0 0 14px}
 
 /* footer + floating */
@@ -352,6 +354,7 @@ form.cf .btn:disabled{opacity:.6;cursor:wait}
   .stages{min-height:0;display:grid;gap:44px}.stg{position:relative;opacity:1;transform:none}
   .method-compass,.m-prog{display:none}.m-in{grid-template-columns:1fr}
 }
+:where(img[width][height]){height:auto}
 </style>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -427,7 +430,7 @@ form.cf .btn:disabled{opacity:.6;cursor:wait}
   <div class="m-grid">
     <div>
       <nav class="crumbs reveal" aria-label="פירורי לחם"><a href="index.html">דף הבית</a><span aria-hidden="true">/</span><span aria-current="page">קורס המצפן</span></nav>
-      <img class="m-logo reveal" src="assets/img/matzpen-logo.png" alt="לוגו קורס המצפן">
+      <img width="656" height="700" class="m-logo reveal" src="assets/img/matzpen-logo.webp" alt="לוגו קורס המצפן">
       <h1 id="mh" class="h-xl reveal d1"><span>למצוא את</span><span class="o">הכיוון.</span><span class="gd">לבחור נכון.</span></h1>
       <p class="lead reveal d2">מודל ״המצפן״ של הרב יוסף מלכה הוא תוכנית הכנה לזוגיות לרווקים ולרווקות – לפגישות, לדייטים ולבחירה הנכונה לקראת חתונה, בדרך לזוגיות יציבה ומדויקת.</p>
       <div class="m-btns reveal d3">
@@ -549,7 +552,7 @@ form.cf .btn:disabled{opacity:.6;cursor:wait}
 <!-- LED BY -->
 <section class="sec" aria-labelledby="lb-h" style="background:var(--cream-2)">
   <div class="wrap lead-by">
-    <figure class="lb-img reveal" style="margin:0"><img src="assets/img/rabbi-speaking.jpg" alt="הרב יוסף מלכה מסביר בשיחה בחוץ" loading="lazy"></figure>
+    <figure class="lb-img reveal" style="margin:0"><img width="1200" height="1800" src="assets/img/rabbi-speaking.webp" alt="הרב יוסף מלכה מסביר בשיחה בחוץ" loading="lazy"></figure>
     <div>
       <p class="eyebrow"><b>05</b>מוביל הקורס</p>
       <h2 id="lb-h" class="h-l reveal">הרב יוסף <span class="gd">מלכה.</span></h2>
@@ -670,7 +673,7 @@ form.cf .btn:disabled{opacity:.6;cursor:wait}
       <p class="eyebrow"><b>08</b>שאלות ותשובות</p>
       <h2 id="fq-h" class="h-l reveal">כל מה <span class="gd">שרציתם לשאול.</span></h2>
       <span class="demo-tag" style="margin-top:24px">תשובות לדוגמה – לעדכון מול הרב</span>
-      <figure class="faq-img reveal d1" style="margin:36px 0 0"><img src="assets/img/rabbi-bench.jpg" alt="הרב יוסף מלכה בשיחה אישית על ספסל" loading="lazy"></figure>
+      <figure class="faq-img reveal d1" style="margin:36px 0 0"><img width="1200" height="1800" src="assets/img/rabbi-bench.webp" alt="הרב יוסף מלכה בשיחה אישית על ספסל" loading="lazy"></figure>
     </div>
     <div class="faq reveal d1">
       <details open><summary>למי מתאים הקורס?<i aria-hidden="true"></i></summary><p>לרווקים ולרווקות שרוצים להתכונן נכון לשלב הפגישות, לאלה שכבר נמצאים בדייטים, ולכל מי שעומד בפני החלטה ורוצה לבחור מתוך בהירות.</p></details>
@@ -810,8 +813,15 @@ form.cf .btn:disabled{opacity:.6;cursor:wait}
     fetch(FORM_URL,{method:'POST',body:d}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;f.reset();if(after)after();ok.classList.add('show')})
       .catch(()=>er.classList.add('show')).finally(()=>{btn.disabled=false;btn.removeAttribute('aria-busy')})};
   form.addEventListener('submit',e=>{e.preventDefault();
-    const bad=$$('[required]',form).filter(i=>i.type==='checkbox'?!i.checked:!i.value.trim());
-    $$('[required]',form).forEach(i=>i.setAttribute('aria-invalid',bad.includes(i)));
+    const msgs={req:'שדה חובה',phone:'מספר הטלפון לא נראה תקין',mail:'כתובת המייל לא נראית תקינה',consent:'יש לאשר כדי להמשיך'};
+    const digits=v=>v.replace(/\D/g,'').length, phoneOk=v=>/^[\d\s\-+().]+$/.test(v)&&digits(v)>=9&&digits(v)<=15, mailOk=v=>/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v);
+    const setMsg=(i,t)=>{const id=(i.id||i.name)+'-msg';let m=document.getElementById(id);if(!m){if(!t)return;m=document.createElement('span');m.id=id;m.className='f-msg';m.setAttribute('role','alert');if(i.type==='checkbox')i.closest('label').after(m);else i.parentElement.appendChild(m);i.setAttribute('aria-describedby',id)}m.textContent=t||''};
+    const bad=[];
+    $$('input,select,textarea',form).forEach(i=>{if(!i.name||i.closest('[hidden]')||i.closest('.hp'))return;const v=i.type==='checkbox'?i.checked:i.value.trim();let t='';
+      if(i.required&&(i.type==='checkbox'?!v:!v))t=i.type==='checkbox'?msgs.consent:msgs.req;
+      else if(i.name==='phone'&&v&&!phoneOk(v))t=msgs.phone;
+      else if(i.name==='email'&&v&&!mailOk(v))t=msgs.mail;
+      i.setAttribute('aria-invalid',!!t);setMsg(i,t);if(t)bad.push(i)});
     if(bad.length){bad[0].focus();return}
     send(form);
   });
