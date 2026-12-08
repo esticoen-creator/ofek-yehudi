@@ -119,6 +119,9 @@ section{position:relative}
 .a11y-float svg{width:24px;height:24px}
 
 /* ---------- legal pages ---------- */
+.crumbs{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:#8D97AE;letter-spacing:.06em}
+.crumbs a{text-decoration:none;color:#B9C2D6}
+.crumbs a:hover{color:var(--gold-soft)}
 .l-hero{background:var(--navy-950);color:#fff;padding:150px var(--side) clamp(56px,7vw,96px);position:relative;overflow:hidden;isolation:isolate}
 .l-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(45% 80% at 85% 100%,rgba(201,164,92,.18),transparent 70%)}
 .l-hero .ghost{position:absolute;inset-inline-start:-1vw;bottom:-.18em;z-index:-1;font-weight:700;font-size:clamp(90px,17vw,280px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(201,164,92,.22);white-space:nowrap;pointer-events:none}
@@ -199,8 +202,6 @@ section{position:relative}
 }
 </style>
 </head>
-<body>
-<a class="skip" href="#main">דילוג לתוכן</a>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
 
