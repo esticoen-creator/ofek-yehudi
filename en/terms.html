@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purchase and Registration Terms | Ofek Yehudi</title>
+<meta name="description" content="Ofek Yehudi’s purchase and registration terms: how to register, payment, cancellation and refunds, copyright and what we do not promise.">
+<meta property="og:title" content="Purchase and Registration Terms | Ofek Yehudi">
+<meta property="og:description" content="Ofek Yehudi’s purchase and registration terms: how to register, payment, cancellation and refunds, copyright and what we do not promise.">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="he" href="../terms.html">
+<link rel="alternate" hreflang="en" href="terms.html">
+<meta name="theme-color" content="#0B1426">
+<link rel="preload" href="../fonts/TelAviv-BrutalistBold.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Tel Aviv";src:url("../fonts/TelAviv-BrutalistLight.ttf") format("truetype");font-weight:300;font-display:swap}
+@font-face{font-family:"Tel Aviv";src:url("../fonts/TelAviv-BrutalistRegular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Tel Aviv";src:url("../fonts/TelAviv-BrutalistBold.ttf") format("truetype");font-weight:700;font-display:swap}
+
+:root{
+  --navy-950:#08101F;--navy-900:#0B1426;--navy-800:#111E38;--navy-700:#1A2B4D;
+  --line-dark:rgba(226,201,143,.18);
+  --gold:#C9A45C;--gold-soft:#E2C98F;--gold-deep:#7A5E27;
+  --cream:#F6F1E7;--cream-2:#EDE4D3;--ink:#16213A;--ink-soft:#4A5470;--wa:#25D366;
+  --max:1520px;
+  --gutter:clamp(16px,4vw,56px);
+  --side:max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter)));
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Tel Aviv",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;font-size:clamp(16px,1.05vw,18px)}
+html,body{overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:fixed;inset-inline-start:12px;top:12px;z-index:200;background:var(--gold);color:var(--navy-950);padding:10px 16px;text-decoration:none;font-weight:700;transform:translateY(-200%)}
+.skip:focus{transform:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* shared */
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.18em;color:var(--gold);margin:0 0 28px}
+.eyebrow b{font-weight:700;font-size:15px;letter-spacing:0}
+.eyebrow::after{content:"";height:1px;width:56px;background:currentColor;opacity:.6}
+.light .eyebrow{color:var(--gold-deep)}
+.h-xl{font-weight:700;font-size:clamp(48px,8.4vw,136px);line-height:.92;letter-spacing:-.02em;margin:0}
+.h-l{font-weight:700;font-size:clamp(32px,4.4vw,64px);line-height:1.05;margin:0}
+.lead{font-weight:300;font-size:clamp(18px,1.5vw,22px);line-height:1.6}
+.gold{color:var(--gold)}
+.gd{color:var(--gold-deep)}
+.o{color:transparent;-webkit-text-stroke:1.2px var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border:1px solid transparent;text-decoration:none;font-weight:700;font-size:16px;line-height:1;transition:background .3s,color .3s,border-color .3s;white-space:nowrap}
+.btn svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(-4px)}
+.btn-gold{background:var(--gold);color:var(--navy-950)}
+.btn-gold:hover{background:var(--gold-soft)}
+.btn-line{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-line:hover{border-color:var(--gold);color:var(--gold-soft)}
+.btn-ink{background:var(--navy-900);color:#fff}
+.btn-ink:hover{background:var(--navy-700)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+section{position:relative}
+.sec{padding-block:clamp(88px,12vw,168px)}
+.dark{background:var(--navy-900);color:#E9EDF5}
+.dark .lead{color:#B9C2D6}
+.demo-tag{display:inline-block;font-size:11px;background:rgba(201,164,92,.16);color:var(--gold-soft);padding:3px 8px;letter-spacing:.04em}
+.light .demo-tag{color:var(--gold-deep)}
+
+/* header */
+.hdr{position:fixed;inset-inline:0;top:0;z-index:100;transition:background .4s,box-shadow .4s,padding .4s;padding-block:22px}
+.hdr.solid{background:rgba(8,16,31,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding-block:12px;box-shadow:0 1px 0 var(--line-dark)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;flex-shrink:0}
+.logo svg{width:38px;height:42px}
+.logo-txt{display:flex;flex-direction:column;line-height:1}
+.logo-txt b{font-size:22px;font-weight:700}
+.logo-txt small{font-size:11px;letter-spacing:.12em;color:var(--gold-soft);margin-top:5px;font-weight:300}
+.nav{display:flex;align-items:center;gap:clamp(16px,2vw,32px)}
+.nav a{text-decoration:none;color:#fff;font-size:15px;position:relative;padding-block:6px}
+.nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .35s var(--ease);transform-origin:right}
+.nav a:hover::after,.nav a[aria-current]::after{transform:scaleX(1)}
+.nav a[aria-current]{color:var(--gold-soft)}
+.hdr-cta{display:flex;align-items:center;gap:14px}
+.lang{color:#fff;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,.3);padding:7px 10px;line-height:1;letter-spacing:.05em}
+.lang:hover{border-color:var(--gold);color:var(--gold-soft)}
+.hdr .btn{padding:12px 20px;font-size:15px}
+.burger{display:none;background:none;border:0;width:44px;height:44px;position:relative;color:#fff}
+.burger span{position:absolute;inset-inline:10px;height:1.5px;background:currentColor;transition:transform .3s,opacity .3s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+.menu-open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.m-extra{display:none;gap:12px;margin-top:20px}
+.m-extra a{font-size:16px!important}
+
+/* footer + floating */
+.foot{background:var(--navy-950);color:#A9B3C9;padding-block:80px 32px;font-size:15px;border-top:1px solid var(--line-dark)}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:56px;border-bottom:1px solid var(--line-dark)}
+.foot h4{color:#fff;font-size:15px;margin:0 0 18px;letter-spacing:.06em}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.foot a{text-decoration:none;transition:color .3s}
+.foot a:hover{color:var(--gold-soft)}
+.foot .logo{margin-bottom:20px}
+.socials{display:flex;gap:10px}
+.socials a{width:42px;height:42px;border:1px solid var(--line-dark);display:grid;place-items:center;border-radius:50%;color:#fff;transition:background .3s,color .3s}
+.socials a:hover{background:var(--navy-700);color:var(--gold-soft)}
+.socials svg{width:18px;height:18px}
+.light .socials a{color:var(--ink);border-color:rgba(22,33,58,.2)}
+.light .socials a:hover{background:var(--navy-900);color:var(--gold-soft)}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:28px;font-size:13px}
+.foot-bottom nav{display:flex;gap:20px;flex-wrap:wrap}
+.wa-float{position:fixed;bottom:22px;left:22px;z-index:90;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.4);transition:transform .3s var(--ease)}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:30px;height:30px;color:#fff}
+.a11y-float{position:fixed;top:50%;right:0;z-index:90;background:var(--navy-900);color:var(--gold-soft);border:1px solid var(--line-dark);border-inline-end:0;width:44px;height:48px;display:grid;place-items:center;transform:translateY(-50%)}
+.a11y-float svg{width:24px;height:24px}
+
+/* ---------- legal pages ---------- */
+.l-hero{background:var(--navy-950);color:#fff;padding:150px var(--side) clamp(56px,7vw,96px);position:relative;overflow:hidden;isolation:isolate}
+.l-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(45% 80% at 85% 100%,rgba(201,164,92,.18),transparent 70%)}
+.l-hero .ghost{position:absolute;inset-inline-start:-1vw;bottom:-.18em;z-index:-1;font-weight:700;font-size:clamp(90px,17vw,280px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(201,164,92,.22);white-space:nowrap;pointer-events:none}
+.l-hero .crumbs{margin-bottom:clamp(36px,5vw,64px)}
+.l-hero h1{font-weight:700;font-size:clamp(44px,7vw,112px);line-height:.95;letter-spacing:-.02em;margin:0 0 28px}
+.l-meta{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:14px;color:#B9C2D6}
+.l-meta span{display:flex;align-items:center;gap:8px}
+.l-meta span::before{content:"";width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.l-hero .lead{max-width:760px;color:#C9D0DF;margin:0 0 32px}
+.draft{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:13px;background:rgba(201,164,92,.14);border:1px solid rgba(201,164,92,.35);color:var(--gold-soft);padding:8px 14px}
+
+.l-body{padding:clamp(56px,8vw,120px) var(--side);display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:start}
+.toc{position:sticky;top:100px;font-size:15px}
+.toc p{font-size:12px;letter-spacing:.18em;color:var(--gold-deep);margin:0 0 16px}
+.toc ol{list-style:none;margin:0;padding:0;border-inline-start:1px solid rgba(22,33,58,.14)}
+.toc a{display:flex;gap:12px;padding:9px 18px;text-decoration:none;color:var(--ink-soft);margin-inline-start:-1px;border-inline-start:2px solid transparent;transition:color .3s,border-color .3s}
+.toc a b{font-size:12px;color:var(--gold-deep);min-width:20px;padding-top:3px}
+.toc a:hover,.toc a.on{color:var(--ink);border-color:var(--gold)}
+.doc{max-width:820px}
+.doc section{padding-block:0 clamp(40px,5vw,64px);scroll-margin-top:100px}
+.doc section+section{padding-top:clamp(40px,5vw,64px);border-top:1px solid rgba(22,33,58,.1)}
+.doc h2{display:flex;align-items:baseline;gap:18px;font-size:clamp(26px,2.6vw,38px);line-height:1.15;margin:0 0 22px}
+.doc h2 i{font-style:normal;font-size:14px;color:var(--gold-deep);font-weight:400;letter-spacing:.1em;flex-shrink:0}
+.doc h3{font-size:19px;margin:28px 0 10px}
+.doc p,.doc li{color:#2E3854}
+.doc p{margin:0 0 16px}
+.doc ul{margin:0 0 16px;padding-inline-start:0;list-style:none;display:grid;gap:10px}
+.doc ul li{position:relative;padding-inline-start:26px}
+.doc ul li::before{content:"";position:absolute;inset-inline-start:2px;top:.72em;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.doc a{color:var(--navy-700);text-decoration-color:var(--gold);text-underline-offset:3px}
+.doc a:hover{color:var(--gold-deep)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:8px 0 20px}
+.card{background:#fff;border:1px solid rgba(22,33,58,.08);padding:22px 22px 20px}
+.card b{display:block;font-size:17px;margin-bottom:6px;color:var(--ink)}
+.card span{font-size:15px;color:var(--ink-soft);line-height:1.5;display:block}
+.card .k{font-size:12px;letter-spacing:.14em;color:var(--gold-deep);margin-bottom:12px}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:15px;background:#fff}
+.tbl th,.tbl td{text-align:start;padding:14px 16px;border-bottom:1px solid rgba(22,33,58,.08);vertical-align:top}
+.tbl th{background:var(--navy-900);color:#fff;font-weight:700;font-size:14px}
+.tbl td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+.tbl-wrap{overflow-x:auto}
+.contact-box{background:var(--navy-900);color:#E9EDF5;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px 32px;margin-top:10px}
+.contact-box small{display:block;font-size:12px;letter-spacing:.14em;color:var(--gold);margin-bottom:6px}
+.contact-box a,.contact-box span{color:#fff;text-decoration:none;font-size:17px}
+.contact-box a:hover{color:var(--gold-soft)}
+.contact-box a,.contact-box span{overflow-wrap:anywhere;min-width:0}
+.contact-box>*{min-width:0}
+.note{background:var(--cream-2);border-inline-start:3px solid var(--gold);padding:18px 22px;font-size:15px;margin:8px 0 18px}
+.note p:last-child{margin:0}
+.doc .demo-tag{color:var(--gold-deep);vertical-align:middle}
+
+/* responsive */
+@media (max-width:1080px){
+  .nav,.hdr-cta .lang,.hdr-cta .btn{display:none}
+  .burger{display:block}
+  .menu-open .nav{display:flex;position:fixed;inset:0;flex-direction:column;justify-content:center;align-items:center;gap:26px;background:var(--navy-950);z-index:-1}
+  .menu-open .nav a{font-size:26px;font-weight:700}
+  .menu-open .nav .m-extra{display:flex}
+  .menu-open .hdr{background:transparent;box-shadow:none;backdrop-filter:none}
+}
+@media (max-width:900px){
+  .hdr,.hdr.solid{padding-block:10px}
+  .l-hero{padding:110px var(--gutter) 56px}
+  .l-body{grid-template-columns:1fr;padding-inline:var(--gutter)}
+  .toc{position:static;background:#fff;border:1px solid rgba(22,33,58,.08);padding:20px 18px 12px}
+  .toc ol{display:grid;grid-template-columns:1fr 1fr;border:0}
+  .toc a{padding:7px 4px;border:0;font-size:14px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .toc ol{grid-template-columns:1fr}
+  .tbl td:first-child{white-space:normal}
+  .foot-grid{grid-template-columns:1fr}
+  .wa-float{width:52px;height:52px;bottom:16px;left:16px}
+  .a11y-float{top:auto;bottom:18px;right:16px;transform:none;border:1px solid var(--line-dark);border-radius:50%;width:48px;height:48px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+/* ---------- English (LTR) adjustments ---------- */
+/* Tel Aviv's Latin set is capitals only: keep it for headings, buttons and labels; running text in a readable sans */
+p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.foot p,.stat span,.lbl,.card span,.l-meta span,.contact-box span,.contact-box a,.meta span,.vid-note,.demo-tag,.foot-bottom span{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.eyebrow,.wordfx,.c-list small,.r-name,.ghost,.toc>p,.card .k,.fbar p{font-family:"Tel Aviv",system-ui,sans-serif}
+.btn:hover svg{transform:translateX(4px)}
+.nav a::after{transform-origin:left}
+.f select{width:100%;min-width:0}
+.cta-grid>*,.join-grid>*,form.cf,.tracks>*{min-width:0}
+@media (max-width:640px){.btn{white-space:normal;line-height:1.25}}
+@media (max-width:1080px){.menu-open .nav a{font-size:22px;text-align:center}}
+.h-xl{font-size:clamp(40px,5.8vw,96px)}
+.h-l{font-size:clamp(30px,3.7vw,56px)}
+@media (max-width:900px){.h-xl{font-size:clamp(34px,9.6vw,56px)}.h-l{font-size:clamp(28px,7.6vw,40px)}}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:#8D97AE;letter-spacing:.06em}
+.crumbs a{text-decoration:none;color:#B9C2D6}
+.crumbs a:hover{color:var(--gold-soft)}
+.l-hero::before{background:radial-gradient(45% 80% at 15% 100%,rgba(201,164,92,.18),transparent 70%)}
+.l-hero h1{font-size:clamp(40px,6vw,96px)}
+.draft a{color:inherit}
+@media (max-width:640px){.l-hero h1{font-size:clamp(32px,9.4vw,52px)}}
+</style>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg-ofek" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#3C9BE0"/><stop offset="1" stop-color="#36C6EE"/></linearGradient>
+    <symbol id="ofek-mark" viewBox="750 565 432 482">
+      <path d="M965 575 1100 800 965 1037 830 800Z" fill="#BFE9F7" opacity=".55"/>
+      <path d="M760 678h135q55 12 90 107q25-95 75-107h112l-72 122 72 130h-112q-80-10-110-110q-25 100-80 110H760l70-130Z" fill="url(#lg-ofek)"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5Z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8ZM10 15V9l5.2 3Z"/></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.5 3a4.8 4.8 0 0 0 4 4.4v3.2a8 8 0 0 1-4-1.2v6.3A6.3 6.3 0 1 1 10.2 9.4v3.3a3 3 0 1 0 3 3V3Z"/></symbol>
+    <symbol id="i-a11y" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M4 8l8 1.5L20 8M12 9.5V14m0 0-3.5 7M12 14l3.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Ofek Yehudi – home">
+      <svg aria-hidden="true"><use href="#ofek-mark"/></svg>
+      <span class="logo-txt"><b>Ofek Yehudi</b><small>Young Leaders for Success</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="leadership.html">Judaism &amp; Leadership</a>
+      <a href="matzpen.html">HaMatzpen</a>
+      <a href="rabbi.html">Rabbi Yosef Malka</a>
+      <a href="content.html">Lessons</a>
+      <a href="./#contact">Contact</a>
+      <span class="m-extra"><a class="lang" href="../terms.html" lang="he">עברית</a><a class="btn btn-gold" href="./#donate">Donate</a></span>
+    </nav>
+    <div class="hdr-cta">
+      <a class="lang" href="../terms.html" lang="he" hreflang="he">עב</a>
+      <a class="btn btn-gold" href="./#donate">Donate</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="l-hero" aria-labelledby="ph">
+  <p class="ghost" aria-hidden="true">Terms</p>
+  <nav class="crumbs reveal" aria-label="Breadcrumbs"><a href="./">Home</a><span aria-hidden="true">/</span><span aria-current="page">Purchase terms</span></nav>
+  <p class="eyebrow reveal"><b>✦</b>Legal document</p>
+  <h1 class="reveal d1" id="ph">Purchase and <span class="gold">registration terms</span></h1>
+  <p class="lead reveal d2">How to register for courses and workshops, how to pay, and what happens if you need to cancel. Written in plain language so you know in advance what you are agreeing to.</p>
+  <div class="l-meta reveal d3"><span>Last updated: 08.12.2026</span><span>Applies to courses, workshops and lectures</span></div>
+  <p class="draft reveal d3">Draft – to be reviewed and approved by a legal advisor before going live</p>
+  <p class="draft reveal d3"><span>This is an English translation. If it differs from the <a href="../terms.html" hreflang="he" lang="he">Hebrew version</a>, the Hebrew version prevails.</span></p>
+</section>
+
+<div class="l-body">
+  <aside class="toc" aria-label="Table of contents"><p>Contents</p><ol><li><a href="#p1"><b>01</b>General</a></li><li><a href="#p2"><b>02</b>What these terms cover</a></li><li><a href="#p3"><b>03</b>Registration and how an agreement is made</a></li><li><a href="#p4"><b>04</b>Prices and payment</a></li><li><a href="#p5"><b>05</b>Cancellation and refunds</a></li><li><a href="#p6"><b>06</b>Changes and cancellation by us</a></li><li><a href="#p7"><b>07</b>Content and copyright</a></li><li><a href="#p8"><b>08</b>What we do not promise</a></li><li><a href="#p9"><b>09</b>Privacy</a></li><li><a href="#p10"><b>10</b>Governing law and contact</a></li></ol></aside>
+
+  <article class="doc">
+    <section id="p1" aria-labelledby="p1h"><h2 id="p1h"><i>01</i>General</h2><p>These terms apply to registration for the activities of the Ofek Simcha Association (Reg. No. 580452712), operating as “Ofek Yehudi” (the “Association”, “we”), and to purchasing them, including through the site. Registering or paying means you accept these terms.</p>
+      <p>The terms use the masculine form for convenience only and are meant for women and men alike. Registration is for adults aged 18 and over. Teenagers are asked to register through a parent or guardian.</p></section>
+    <section id="p2" aria-labelledby="p2h"><h2 id="p2h"><i>02</i>What these terms cover</h2><p>These terms apply to the following activities:</p>
+      <ul>
+        <li><b>The in-person HaMatzpen course</b> – learning cycles with live sessions. Dates of the next cycle will be published once set.</li>
+        <li><b>The digital HaMatzpen course</b> – sold and paid for on Schoolers. Schoolers’ own terms of use and privacy policy also apply, and regarding the purchase itself and access to the course, the terms shown on their purchase page prevail.</li>
+        <li><b>Workshops</b> – single sessions or short series for individual participants.</li>
+      </ul>
+      <p>A lecture or workshop ordered by an organization, a military base, an educational institution or a community is arranged through a written offer and agreement. These set the price, date and cancellation terms, and if they conflict with these terms, the written agreement prevails.</p></section>
+    <section id="p3" aria-labelledby="p3h"><h2 id="p3h"><i>03</i>Registration and how an agreement is made</h2><p>There is no shopping cart on the site. Registration works like this:</p>
+      <ol>
+        <li>You leave your details in the form on the site or contact us on WhatsApp.</li>
+        <li>We get back to you, find out what suits you and send a written offer: what is included, what it costs and when it takes place.</li>
+        <li>An agreement is made only after you approve the offer in writing (a WhatsApp or email message is enough) and complete payment.</li>
+      </ol>
+      <p>Leaving your details in the form does not commit you or us. A place in a course or workshop is guaranteed only after payment. If places run out, we will offer you a place in the next cycle.</p></section>
+    <section id="p4" aria-labelledby="p4h"><h2 id="p4h"><i>04</i>Prices and payment</h2><p>The final price of each activity will be shown in the offer before payment, in new shekels. If VAT applies, we will state whether it is included. Prices published earlier do not bind us for a new cycle.</p>
+      <p>Payment is made through a secure payment provider, as agreed between us. Card details do not pass through us and are not stored by us. The digital course is paid for directly on Schoolers.</p>
+      <p>You may ask to pay in installments, subject to what the payment provider offers. We will not charge any amount that was not approved in advance.</p></section>
+    <section id="p5" aria-labelledby="p5h"><h2 id="p5h"><i>05</i>Cancellation and refunds</h2><p>These cancellation rules are subject to the Consumer Protection Law, 5741-1981 and its regulations, and do not reduce any rights the law gives you.</p>
+      <h3>A transaction made at a distance</h3>
+      <p>Registration made by phone, message or online is a distance transaction. You may cancel it by written notice within 14 days of the date of the agreement or of the date you received the transaction details in writing, whichever is later.</p>
+      <h3>Cancellation fee</h3>
+      <p>For a cancellation under the Consumer Protection Law we will charge a cancellation fee of 5% of the price of the activity or NIS 100, whichever is lower. We will refund what you paid, less the cancellation fee, within 14 days of receiving the cancellation notice, in the same way you paid.</p>
+      <h3>Late cancellation, or after the activity has started</h3>
+      <p>A place in a course or workshop is held for you and costs us money even if you do not attend. Therefore, as a rule, a late cancellation or one after the activity started does not give a refund, unless we agree otherwise. We will try to help: if you let us know in advance, you may ask to move your participation to the next cycle, and we will consider each request fairly.</p>
+      <p>Missing a session does not give a refund. Where a recording exists, we will try to send it to you.</p>
+      <h3>The digital course</h3>
+      <p>Cancellation and refunds for the digital course are set by Schoolers’ terms, and requests are made to them. You can ask us for help too.</p></section>
+    <section id="p6" aria-labelledby="p6h"><h2 id="p6h"><i>06</i>Changes and cancellation by us</h2><p>We may postpone or cancel a session, workshop or cycle, for example because too few people registered, because of the security situation, illness or circumstances beyond our control. We will let you know as soon as possible.</p>
+      <p>If we cancel a cycle or a session, you may choose to continue on the new date, move your participation to the next cycle or receive a full refund for the part that did not take place. We pay no further compensation beyond what the law requires.</p>
+      <p>We may stop the participation of anyone who disrupts a class or harms the dignity of participants. In that case there is no refund for the part already used.</p></section>
+    <section id="p7" aria-labelledby="p7h"><h2 id="p7h"><i>07</i>Content and copyright</h2><p>All study materials, recordings, presentations and videos are owned by the Association and Rabbi Yosef Malka, or used by us under a license. You may use them for personal study only.</p>
+      <p>You may not copy, distribute, record, publish or sell them, including in WhatsApp groups and closed groups, without prior written permission.</p></section>
+    <section id="p8" aria-labelledby="p8h"><h2 id="p8h"><i>08</i>What we do not promise</h2><p>The courses and workshops are meant to deepen understanding, give tools and offer guidance. We cannot promise any result, including finding a match, meeting a specific person or getting married.</p>
+      <p>The sessions are not psychological treatment, professional couples counseling or medical advice, and are not a substitute for them.</p>
+      <p>We try to publish correct and up-to-date information on the site, but there may be mistakes or changes. What is written in the offer you approved is what binds us.</p></section>
+    <section id="p9" aria-labelledby="p9h"><h2 id="p9h"><i>09</i>Privacy</h2><p>The information you give us is stored and used only in accordance with our <a href="privacy.html">privacy policy</a>.</p></section>
+    <section id="p10" aria-labelledby="p10h"><h2 id="p10h"><i>10</i>Governing law and contact</h2><p>Israeli law applies to these terms and to the services. The competent courts in Jerusalem have exclusive jurisdiction, without affecting any rights the law gives a consumer.</p>
+      <p>We may update these terms from time to time. The version that applies is the one published when you registered.</p>
+      <p>For questions, cancellation requests and any other inquiry:</p>
+      <div class="contact-box">
+        <div><small>Email</small><a href="mailto:yosef.malka2000@gmail.com">yosef.malka2000@gmail.com</a></div>
+        <div><small>Office phone</small><a href="tel:+97226518116" dir="ltr">+972-2-651-8116</a></div>
+        <div><small>WhatsApp</small><a href="https://wa.me/972527773050" target="_blank" rel="noopener" dir="ltr">+972-52-777-3050</a></div>
+        <div><small>Address</small><span>5 Brand St., Har Nof, Jerusalem</span></div>
+      </div></section>
+  </article>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="./"><svg aria-hidden="true"><use href="#ofek-mark"/></svg><span class="logo-txt"><b>Ofek Yehudi</b><small>Young Leaders for Success</small></span></a>
+        <p style="max-width:320px;margin:0 0 22px">Deepening Jewish identity, leadership and guidance toward marriage – for young people, soldiers, students and young couples.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/profile.php?id=100094389438595" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+          <a href="https://www.instagram.com/rabbiyosefmalka" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+          <a href="https://www.youtube.com/@rabbiyosefmalka." target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+          <a href="https://www.tiktok.com/@rabbiyosefmalka" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a>
+        </div>
+      </div>
+      <div><h4><a href="leadership.html">Judaism &amp; Leadership</a></h4><ul><li><a href="leadership.html#lectures">Lectures &amp; workshops</a></li><li><a href="leadership.html#programs">Strengthening on bases</a></li><li><a href="leadership.html#programs">Beit midrash &amp; chavruta</a></li><li><a href="leadership.html#book">Book a lecture</a></li></ul></div>
+      <div><h4><a href="matzpen.html">HaMatzpen</a></h4><ul><li><a href="matzpen.html#tracks">In-person course</a></li><li><a href="matzpen.html#tracks">Digital course</a></li><li><a href="matzpen.html#tracks">Workshops</a></li></ul></div>
+      <div><h4>The organization</h4><ul><li><a href="rabbi.html">Rabbi Yosef Malka</a></li><li><a href="content.html">Lessons &amp; articles</a></li><li><a href="./#donate">Donate</a></li><li><a href="./#contact">Contact</a></li><li><a href="../terms.html" lang="he" hreflang="he">עברית</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 All rights reserved to the Ofek Simcha Association (Reg. No. 580452712)</span>
+      <nav aria-label="Legal links"><a href="accessibility.html">Accessibility statement</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Purchase terms</a><a href="donations.html">Donation policy</a></nav>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/972527773050" target="_blank" rel="noopener" aria-label="Send a WhatsApp message"><svg><use href="#i-wa"/></svg></a>
+<a class="a11y-float" href="accessibility.html" aria-label="Accessibility statement"><svg><use href="#i-a11y"/></svg></a>
+
+<script>
+(()=>{
+  const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+  const hdr=$('#hdr'); const onScroll=()=>hdr.classList.toggle('solid',scrollY>40);
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  const burger=$('#burger');
+  burger.addEventListener('click',()=>{const o=document.body.classList.toggle('menu-open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':''});
+  $$('#nav a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded',false);document.body.style.overflow=''}));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open'))burger.click()});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  $$('.reveal').forEach(el=>el.closest('.l-hero')?requestAnimationFrame(()=>el.classList.add('in')):io.observe(el));
+  // table of contents follows the section being read
+  const links=$$('.toc a'), secs=links.map(a=>$(a.getAttribute('href')));
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=secs.indexOf(e.target);links.forEach((a,k)=>{a.classList.toggle('on',k===i);k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}),{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(s=>s&&so.observe(s));
+})();
+</script>
+</body>
+</html>
