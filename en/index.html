@@ -301,6 +301,10 @@ form.cf{background:#fff;padding:clamp(28px,4vw,52px);border:1px solid rgba(22,33
 .consent input{margin-top:5px;accent-color:var(--navy-900)}
 .f-ok{display:none;padding:18px;background:rgba(201,164,92,.14);border-inline-start:3px solid var(--gold);margin-top:20px}
 .f-ok.show{display:block}
+.f-err{border-inline-start-color:#B3261E;background:rgba(179,38,30,.08)}
+.f-err a{color:inherit}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+form.cf .btn:disabled{opacity:.6;cursor:wait}
 
 /* ---------- footer ---------- */
 .foot{background:var(--navy-950);color:#A9B3C9;padding-block:80px 32px;font-size:15px}
@@ -791,6 +795,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,.acc-panel,.c-list span,.
       </ul>
     </div>
     <form class="cf reveal d1" id="cf" novalidate>
+      <div class="hp" aria-hidden="true"><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="f">
         <span style="font-size:14px;color:var(--ink-soft);margin-bottom:10px" id="topic-l">How can we help?</span>
         <div class="chips" role="radiogroup" aria-labelledby="topic-l">
@@ -816,6 +821,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,.acc-panel,.c-list span,.
       <label class="consent"><input type="checkbox" name="consent" required> <span>I have read the <a href="privacy.html" target="_blank">privacy policy</a> and agree that Ofek Yehudi may contact me about my inquiry.</span></label>
       <button class="btn btn-ink" type="submit">Send <svg><use href="#i-arrow"/></svg></button>
       <p class="f-ok" id="fOk" role="status">Thank you! We received your details and will get back to you soon.</p>
+      <p class="f-ok f-err" id="fErr" role="alert">Something went wrong. Please try again, or message us directly on <a href="https://wa.me/972527773050" target="_blank" rel="noopener">WhatsApp</a>.</p>
     </form>
   </div>
 </section>
@@ -928,12 +934,16 @@ p,li,blockquote,figcaption,label,input,select,textarea,.acc-panel,.c-list span,.
   $$('[data-topic]').forEach(a=>a.addEventListener('click',()=>{const r=$(`input[name=topic][value=${a.dataset.topic}]`);if(r){r.checked=true;syncTopic()}}));
   $$('[data-donate]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$('input[name=topic][value=donate]').checked=true;syncTopic();$('#contact').scrollIntoView({behavior:reduce?'auto':'smooth'})}));
   $$('[data-schoolers]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$('input[name=topic][value=matzpen]').checked=true;$('#f-trk').value='Digital course';syncTopic();$('#contact').scrollIntoView({behavior:reduce?'auto':'smooth'})}));
+  const FORM_URL='https://script.google.com/macros/s/AKfycbwh1AYBn5JEcjMoMRC8zxYVPxjf4txRnzXZ5KzUAkMHdFoXkbvb8Dqf_qAhQOlttXZA/exec';
+  const send=(f,after)=>{const btn=$('button[type=submit]',f),ok=$('#fOk'),er=$('#fErr');ok.classList.remove('show');er.classList.remove('show');btn.disabled=true;btn.setAttribute('aria-busy','true');
+    const d=new URLSearchParams(new FormData(f));d.append('page',location.pathname);d.append('lang',document.documentElement.lang);
+    fetch(FORM_URL,{method:'POST',body:d}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;f.reset();if(after)after();ok.classList.add('show')})
+      .catch(()=>er.classList.add('show')).finally(()=>{btn.disabled=false;btn.removeAttribute('aria-busy')})};
   form.addEventListener('submit',e=>{e.preventDefault();
     const bad=$$('[required]',form).filter(i=>i.type==='checkbox'?!i.checked:!i.value.trim());
     $$('[required]',form).forEach(i=>i.setAttribute('aria-invalid',bad.includes(i)));
     if(bad.length){bad[0].focus();return}
-    // TODO: connect to Google Apps Script (inquiries sheet + email alert)
-    form.reset();syncTopic();$('#fOk').classList.add('show');
+    send(form,syncTopic);
   });
 })();
 </script>

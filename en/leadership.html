@@ -223,6 +223,10 @@ form.cf{background:#fff;padding:clamp(28px,4vw,52px);border:1px solid rgba(22,33
 .consent input{margin-top:5px;accent-color:var(--navy-900)}
 .f-ok{display:none;padding:18px;background:rgba(201,164,92,.14);border-inline-start:3px solid var(--gold);margin-top:20px}
 .f-ok.show{display:block}
+.f-err{border-inline-start-color:#B3261E;background:rgba(179,38,30,.08)}
+.f-err a{color:inherit}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+form.cf .btn:disabled{opacity:.6;cursor:wait}
 
 /* ---------- featured article + reader ---------- */
 .feat-art{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,96px);align-items:center}
@@ -582,6 +586,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
       </ul>
     </div>
     <form class="cf reveal d1" id="cf" novalidate>
+      <div class="hp" aria-hidden="true"><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <input type="hidden" name="topic" value="lecture">
       <div class="f-row">
         <div class="f"><label for="f-name">Full name *</label><input id="f-name" name="name" required autocomplete="name"></div>
@@ -599,6 +604,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
       <label class="consent"><input type="checkbox" name="consent" required> <span>I have read the <a href="privacy.html" target="_blank">privacy policy</a> and agree that Ofek Yehudi may contact me about my inquiry.</span></label>
       <button class="btn btn-ink" type="submit">Send <svg><use href="#i-arrow"/></svg></button>
       <p class="f-ok" id="fOk" role="status">Thank you! We received your details and will get back to you soon.</p>
+      <p class="f-ok f-err" id="fErr" role="alert">Something went wrong. Please try again, or message us directly on <a href="https://wa.me/972527773050" target="_blank" rel="noopener">WhatsApp</a>.</p>
     </form>
   </div>
 </section>
@@ -696,14 +702,18 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
   });
   if(/^#a-/.test(location.hash))openArt(location.hash.slice(1));
 
-  // form (demo)
+  // form
   const form=$('#cf');
+  const FORM_URL='https://script.google.com/macros/s/AKfycbwh1AYBn5JEcjMoMRC8zxYVPxjf4txRnzXZ5KzUAkMHdFoXkbvb8Dqf_qAhQOlttXZA/exec';
+  const send=(f,after)=>{const btn=$('button[type=submit]',f),ok=$('#fOk'),er=$('#fErr');ok.classList.remove('show');er.classList.remove('show');btn.disabled=true;btn.setAttribute('aria-busy','true');
+    const d=new URLSearchParams(new FormData(f));d.append('page',location.pathname);d.append('lang',document.documentElement.lang);
+    fetch(FORM_URL,{method:'POST',body:d}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;f.reset();if(after)after();ok.classList.add('show')})
+      .catch(()=>er.classList.add('show')).finally(()=>{btn.disabled=false;btn.removeAttribute('aria-busy')})};
   form.addEventListener('submit',e=>{e.preventDefault();
     const bad=$$('[required]',form).filter(i=>i.type==='checkbox'?!i.checked:!i.value.trim());
     $$('[required]',form).forEach(i=>i.setAttribute('aria-invalid',bad.includes(i)));
     if(bad.length){bad[0].focus();return}
-    // TODO: לחבר ל-Google Apps Script (גיליון ניהול פניות + התראה במייל)
-    form.reset();$('#fOk').classList.add('show');
+    send(form);
   });
 })();
 </script>
