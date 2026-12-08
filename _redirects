@@ -1,0 +1,42 @@
+# Old WordPress addresses (ofek-yehudi.org) -> new pages. 301 = permanent, keeps Google ranking.
+# Hebrew slugs appear twice: as typed and percent-encoded, so both forms match.
+
+/פעילות/  /leadership  301
+/פעילות  /leadership  301
+/%D7%A4%D7%A2%D7%99%D7%9C%D7%95%D7%AA/  /leadership  301
+/%D7%A4%D7%A2%D7%99%D7%9C%D7%95%D7%AA  /leadership  301
+/הרב-יוסף-מלכה/  /rabbi  301
+/הרב-יוסף-מלכה  /rabbi  301
+/%D7%94%D7%A8%D7%91-%D7%99%D7%95%D7%A1%D7%A3-%D7%9E%D7%9C%D7%9B%D7%94/  /rabbi  301
+/%D7%94%D7%A8%D7%91-%D7%99%D7%95%D7%A1%D7%A3-%D7%9E%D7%9C%D7%9B%D7%94  /rabbi  301
+/הרצאות/  /content  301
+/הרצאות  /content  301
+/%D7%94%D7%A8%D7%A6%D7%90%D7%95%D7%AA/  /content  301
+/%D7%94%D7%A8%D7%A6%D7%90%D7%95%D7%AA  /content  301
+/פוסטים/  /content  301
+/פוסטים  /content  301
+/%D7%A4%D7%95%D7%A1%D7%98%D7%99%D7%9D/  /content  301
+/%D7%A4%D7%95%D7%A1%D7%98%D7%99%D7%9D  /content  301
+/קורס-דייטים/  /matzpen  301
+/קורס-דייטים  /matzpen  301
+/%D7%A7%D7%95%D7%A8%D7%A1-%D7%93%D7%99%D7%99%D7%98%D7%99%D7%9D/  /matzpen  301
+/%D7%A7%D7%95%D7%A8%D7%A1-%D7%93%D7%99%D7%99%D7%98%D7%99%D7%9D  /matzpen  301
+/the-compass-model/  /matzpen  301
+/the-compass-model  /matzpen  301
+/mazpen-all/  /matzpen  301
+/mazpen-all  /matzpen  301
+/צור-קשר/  /#contact  301
+/צור-קשר  /#contact  301
+/%D7%A6%D7%95%D7%A8-%D7%A7%D7%A9%D7%A8/  /#contact  301
+/%D7%A6%D7%95%D7%A8-%D7%A7%D7%A9%D7%A8  /#contact  301
+/תרמו-כעת/  /#donate  301
+/תרמו-כעת  /#donate  301
+/%D7%AA%D7%A8%D7%9E%D7%95-%D7%9B%D7%A2%D7%AA/  /#donate  301
+/%D7%AA%D7%A8%D7%9E%D7%95-%D7%9B%D7%A2%D7%AA  /#donate  301
+
+# WordPress leftovers
+/feed/*  /  301
+/comments/*  /  301
+/wp-admin/*  /  301
+/wp-login.php  /  301
+/author/*  /  301
