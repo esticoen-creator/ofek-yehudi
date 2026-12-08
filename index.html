@@ -307,6 +307,7 @@ form.cf{background:#fff;padding:clamp(28px,4vw,52px);border:1px solid rgba(22,33
 .f-err a{color:inherit}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 form.cf .btn:disabled{opacity:.6;cursor:wait}
+.req-note{font-size:13px;color:var(--ink-soft);margin:0 0 14px}
 
 /* ---------- footer ---------- */
 .foot{background:var(--navy-950);color:#A9B3C9;padding-block:80px 32px;font-size:15px}
@@ -780,6 +781,7 @@ form.cf .btn:disabled{opacity:.6;cursor:wait}
       </ul>
     </div>
     <form class="cf reveal d1" id="cf" novalidate>
+      <p class="req-note">* שדה חובה</p>
       <div class="hp" aria-hidden="true"><label>לא למלא <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="f">
         <span style="font-size:14px;color:var(--ink-soft);margin-bottom:10px" id="topic-l">במה נוכל לעזור?</span>
@@ -803,7 +805,7 @@ form.cf .btn:disabled{opacity:.6;cursor:wait}
         <select id="f-trk" name="track"><option>קורס פרונטלי</option><option>קורס דיגיטלי</option><option>סדנאות</option><option>עוד לא בטוח/ה</option></select>
       </div>
       <div class="f"><label for="f-msg">הודעה</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
-      <label class="consent"><input type="checkbox" name="consent" required> <span>קראתי את <a href="privacy.html" target="_blank">מדיניות הפרטיות</a> ואני מאשר/ת שאופק יהודי יחזרו אליי בנוגע לפנייה.</span></label>
+      <label class="consent"><input type="checkbox" name="consent" required> <span>קראתי את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a> ואני מאשר/ת שאופק יהודי יחזרו אליי בנוגע לפנייה.</span></label>
       <button class="btn btn-ink" type="submit">שליחה <svg><use href="#i-arrow"/></svg></button>
       <p class="f-ok" id="fOk" role="status">תודה! הפרטים התקבלו ונחזור אליכם בהקדם.</p>
       <p class="f-ok f-err" id="fErr" role="alert">משהו השתבש בשליחה. אפשר לנסות שוב, או לכתוב לנו ישירות <a href="https://wa.me/972527773050" target="_blank" rel="noopener">בוואטסאפ</a>.</p>
@@ -922,7 +924,7 @@ form.cf .btn:disabled{opacity:.6;cursor:wait}
   $$('[data-schoolers]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$('input[name=topic][value=matzpen]').checked=true;$('#f-trk').value='קורס דיגיטלי';syncTopic();$('#contact').scrollIntoView({behavior:reduce?'auto':'smooth'})}));
   const FORM_URL='https://script.google.com/macros/s/AKfycbwh1AYBn5JEcjMoMRC8zxYVPxjf4txRnzXZ5KzUAkMHdFoXkbvb8Dqf_qAhQOlttXZA/exec';
   const send=(f,after)=>{const btn=$('button[type=submit]',f),ok=$('#fOk'),er=$('#fErr');ok.classList.remove('show');er.classList.remove('show');btn.disabled=true;btn.setAttribute('aria-busy','true');
-    const d=new URLSearchParams(new FormData(f));d.append('page',location.pathname);d.append('lang',document.documentElement.lang);
+    const fd=new FormData(f);[...f.elements].forEach(el=>{if(el.name&&el.closest('[hidden]'))fd.delete(el.name)});const d=new URLSearchParams(fd);d.append('page',location.pathname);d.append('lang',document.documentElement.lang);
     fetch(FORM_URL,{method:'POST',body:d}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;f.reset();if(after)after();ok.classList.add('show')})
       .catch(()=>er.classList.add('show')).finally(()=>{btn.disabled=false;btn.removeAttribute('aria-busy')})};
   form.addEventListener('submit',e=>{e.preventDefault();

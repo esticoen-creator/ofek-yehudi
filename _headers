@@ -20,3 +20,8 @@ https://:version.:project.pages.dev/*
 # Images and videos: cache for a week (a replaced file shows up within 7 days at most)
 /assets/*
   Cache-Control: public, max-age=604800
+
+# Observe only (does not block anything): shows in the browser console what a strict policy would flag
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; media-src 'self'; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self'; object-src 'none'

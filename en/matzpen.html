@@ -282,6 +282,7 @@ form.cf{background:#fff;padding:clamp(28px,4vw,52px);border:1px solid rgba(22,33
 .f-err a{color:inherit}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 form.cf .btn:disabled{opacity:.6;cursor:wait}
+.req-note{font-size:13px;color:var(--ink-soft);margin:0 0 14px}
 
 /* footer + floating */
 .foot{background:var(--navy-950);color:#A9B3C9;padding-block:80px 32px;font-size:15px}
@@ -716,6 +717,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
       </ul>
     </div>
     <form class="cf reveal d1" id="cf" novalidate>
+      <p class="req-note">* Required field</p>
       <div class="hp" aria-hidden="true"><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <input type="hidden" name="topic" value="matzpen">
       <div class="f">
@@ -733,7 +735,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
       </div>
       <div class="f"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" dir="ltr"></div>
       <div class="f"><label for="f-msg">Anything you’d like to tell us?</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
-      <label class="consent"><input type="checkbox" name="consent" required> <span>I have read the <a href="privacy.html" target="_blank">privacy policy</a> and agree that Ofek Yehudi may contact me about my inquiry.</span></label>
+      <label class="consent"><input type="checkbox" name="consent" required> <span>I have read the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a> and agree that Ofek Yehudi may contact me about my inquiry.</span></label>
       <button class="btn btn-ink" type="submit">Send <svg><use href="#i-arrow"/></svg></button>
       <p class="f-ok" id="fOk" role="status">Thank you! We received your details and will get back to you soon.</p>
       <p class="f-ok f-err" id="fErr" role="alert">Something went wrong. Please try again, or message us directly on <a href="https://wa.me/972527773050" target="_blank" rel="noopener">WhatsApp</a>.</p>
@@ -825,7 +827,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
   // TODO: data-schoolers → קישור לעמוד הקורס ב-Schoolers כשיתקבל
   const FORM_URL='https://script.google.com/macros/s/AKfycbwh1AYBn5JEcjMoMRC8zxYVPxjf4txRnzXZ5KzUAkMHdFoXkbvb8Dqf_qAhQOlttXZA/exec';
   const send=(f,after)=>{const btn=$('button[type=submit]',f),ok=$('#fOk'),er=$('#fErr');ok.classList.remove('show');er.classList.remove('show');btn.disabled=true;btn.setAttribute('aria-busy','true');
-    const d=new URLSearchParams(new FormData(f));d.append('page',location.pathname);d.append('lang',document.documentElement.lang);
+    const fd=new FormData(f);[...f.elements].forEach(el=>{if(el.name&&el.closest('[hidden]'))fd.delete(el.name)});const d=new URLSearchParams(fd);d.append('page',location.pathname);d.append('lang',document.documentElement.lang);
     fetch(FORM_URL,{method:'POST',body:d}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;f.reset();if(after)after();ok.classList.add('show')})
       .catch(()=>er.classList.add('show')).finally(()=>{btn.disabled=false;btn.removeAttribute('aria-busy')})};
   form.addEventListener('submit',e=>{e.preventDefault();
