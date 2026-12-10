@@ -353,6 +353,9 @@ form.cf [aria-invalid="true"]{border-color:#B3261E!important;box-shadow:0 0 0 1p
 }
 .m-extra{display:none;gap:12px;margin-top:20px}
 .m-extra a{font-size:16px!important}
+.lang-m{display:none}
+@media (max-width:1080px){.hdr .wrap{gap:12px}.lang-m{display:inline-block;margin-inline-end:auto;padding:7px 9px;font-size:13px}}
+@media (max-width:480px){.logo{gap:8px}.logo svg{width:32px;height:36px}.logo-txt small{font-size:10px;letter-spacing:.03em}}
 @media (max-width:900px){
   .worlds,.rabbi,.prog,.contact-grid,.don-grid,.t-wrap{grid-template-columns:1fr}
   .world{min-height:520px}
@@ -515,6 +518,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,.acc-panel,.c-list span,.
       <svg aria-hidden="true"><use href="#ofek-mark"/></svg>
       <span class="logo-txt"><b>Ofek Yehudi</b><small>Young Leaders for Success</small></span>
     </a>
+    <a class="lang lang-m" href="../" lang="he" hreflang="he" aria-label="מעבר לעברית">עב</a>
     <nav class="nav" id="nav" aria-label="Main navigation">
       <a href="leadership.html">Judaism &amp; Leadership</a>
       <a href="matzpen.html">HaMatzpen</a>

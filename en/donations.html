@@ -108,6 +108,9 @@ section{position:relative}
 .menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .m-extra{display:none;gap:12px;margin-top:20px}
 .m-extra a{font-size:16px!important}
+.lang-m{display:none}
+@media (max-width:1080px){.hdr .wrap{gap:12px}.lang-m{display:inline-block;margin-inline-end:auto;padding:7px 9px;font-size:13px}}
+@media (max-width:480px){.logo{gap:8px}.logo svg{width:32px;height:36px}.logo-txt small{font-size:10px;letter-spacing:.03em}}
 
 /* footer + floating */
 .foot{background:var(--navy-950);color:#A9B3C9;padding-block:80px 32px;font-size:15px;border-top:1px solid var(--line-dark)}
@@ -263,6 +266,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
       <svg aria-hidden="true"><use href="#ofek-mark"/></svg>
       <span class="logo-txt"><b>Ofek Yehudi</b><small>Young Leaders for Success</small></span>
     </a>
+    <a class="lang lang-m" href="../donations.html" lang="he" hreflang="he" aria-label="מעבר לעברית">עב</a>
     <nav class="nav" id="nav" aria-label="Main navigation">
       <a href="leadership.html">Judaism &amp; Leadership</a>
       <a href="matzpen.html">HaMatzpen</a>
