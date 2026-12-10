@@ -932,7 +932,7 @@ form.cf [aria-invalid="true"]{border-color:#B3261E!important;box-shadow:0 0 0 1p
   $$('[data-topic]').forEach(a=>a.addEventListener('click',()=>{const r=$(`input[name=topic][value=${a.dataset.topic}]`);if(r){r.checked=true;syncTopic()}}));
   $$('[data-donate]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$('input[name=topic][value=donate]').checked=true;syncTopic();$('#contact').scrollIntoView({behavior:reduce?'auto':'smooth'})}));
   $$('[data-schoolers]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$('input[name=topic][value=matzpen]').checked=true;$('#f-trk').value='קורס דיגיטלי';syncTopic();$('#contact').scrollIntoView({behavior:reduce?'auto':'smooth'})}));
-  const FORM_URL='https://script.google.com/macros/s/AKfycbwh1AYBn5JEcjMoMRC8zxYVPxjf4txRnzXZ5KzUAkMHdFoXkbvb8Dqf_qAhQOlttXZA/exec';
+  const FORM_URL='https://script.google.com/macros/s/AKfycbyxdQ8ClxmjisEjjTmvIGAsYNMPU5JuS7uLGRTVozf6YDUUlTDMSF-o2QFA_-H2z2-QyQ/exec';
   const send=(f,after)=>{const btn=$('button[type=submit]',f),ok=$('#fOk'),er=$('#fErr');ok.classList.remove('show');er.classList.remove('show');btn.disabled=true;btn.setAttribute('aria-busy','true');
     const fd=new FormData(f);[...f.elements].forEach(el=>{if(el.name&&el.closest('[hidden]'))fd.delete(el.name)});const d=new URLSearchParams(fd);d.append('page',location.pathname);d.append('lang',document.documentElement.lang);
     fetch(FORM_URL,{method:'POST',body:d}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;f.reset();if(after)after();ok.classList.add('show')})

@@ -715,7 +715,7 @@ p,li,blockquote,figcaption,label,input,select,textarea,summary,td,.c-list span,.
 
   // form
   const form=$('#cf');
-  const FORM_URL='https://script.google.com/macros/s/AKfycbwh1AYBn5JEcjMoMRC8zxYVPxjf4txRnzXZ5KzUAkMHdFoXkbvb8Dqf_qAhQOlttXZA/exec';
+  const FORM_URL='https://script.google.com/macros/s/AKfycbyxdQ8ClxmjisEjjTmvIGAsYNMPU5JuS7uLGRTVozf6YDUUlTDMSF-o2QFA_-H2z2-QyQ/exec';
   const send=(f,after)=>{const btn=$('button[type=submit]',f),ok=$('#fOk'),er=$('#fErr');ok.classList.remove('show');er.classList.remove('show');btn.disabled=true;btn.setAttribute('aria-busy','true');
     const fd=new FormData(f);[...f.elements].forEach(el=>{if(el.name&&el.closest('[hidden]'))fd.delete(el.name)});const d=new URLSearchParams(fd);d.append('page',location.pathname);d.append('lang',document.documentElement.lang);
     fetch(FORM_URL,{method:'POST',body:d}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;f.reset();if(after)after();ok.classList.add('show')})
