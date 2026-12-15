@@ -441,6 +441,7 @@ form.cf [aria-invalid="true"]{border-color:#B3261E!important;box-shadow:0 0 0 1p
 .pick b{font-size:clamp(22px,1.9vw,28px);line-height:1.15}
 .pick span{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:15px}
 .pick svg{width:16px;height:16px;transition:transform .4s var(--ease)}
+.pick b svg{display:inline-block;vertical-align:-1px;margin-inline-start:6px}
 .pick:hover svg{transform:translateX(-5px)}
 .pick-lead{background:var(--gold)}
 .pick-mz{background:var(--cream)}
@@ -565,13 +566,11 @@ p,li,blockquote,figcaption,label,input,select,textarea,.acc-panel,.c-list span,.
     <div class="picks reveal d3">
       <a class="pick pick-lead" href="#programs" data-hl="lead">
         <small>For army bases, yeshivas, academies and organizations</small>
-        <b>Judaism &amp; Leadership</b>
-        <span>Book a lecture <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        <b>Book a lecture on Judaism &amp; Leadership&nbsp;<svg aria-hidden="true"><use href="#i-arrow"/></svg></b>
       </a>
       <a class="pick pick-mz" href="#matzpen" data-hl="mz">
         <small>For single men and women</small>
-        <b>HaMatzpen – The Path to Marriage</b>
-        <span>Discover the course <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        <b>Discover the HaMatzpen course – The Path to Marriage&nbsp;<svg aria-hidden="true"><use href="#i-arrow"/></svg></b>
       </a>
     </div>
   </div>
