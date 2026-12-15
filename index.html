@@ -442,6 +442,10 @@ form.cf [aria-invalid="true"]{border-color:#B3261E!important;box-shadow:0 0 0 1p
 .pick span{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:15px}
 .pick svg{width:16px;height:16px;transition:transform .4s var(--ease)}
 .pick b svg{display:inline-block;vertical-align:-1px;margin-inline-start:6px}
+.pick b{display:flex;flex-direction:column;gap:3px}
+.pick b em{font-style:normal}
+.pick b .l1{font-size:clamp(18px,1.35vw,20px)}
+.pick b .l2{font-size:clamp(15px,1.1vw,16px);font-weight:400;line-height:1.25}
 .pick:hover svg{transform:translateX(-5px)}
 .pick-lead{background:var(--gold)}
 .pick-mz{background:var(--cream)}
@@ -459,6 +463,8 @@ form.cf [aria-invalid="true"]{border-color:#B3261E!important;box-shadow:0 0 0 1p
   .h3-sub{font-size:15px;margin:14px 0 22px}
   .picks{flex-direction:column}
   .pick{flex:none;max-width:none;padding:15px 18px}
+  .pick b .l1{font-size:25px}
+  .pick b .l2{font-size:17px}
   .picks{gap:12px}
   .mq-toggle{top:250px;bottom:auto;inset-inline-start:auto;inset-inline-end:var(--gutter);padding:6px 10px;font-size:11px}
 }
@@ -547,11 +553,11 @@ form.cf [aria-invalid="true"]{border-color:#B3261E!important;box-shadow:0 0 0 1p
     <div class="picks reveal d3">
       <a class="pick pick-lead" href="leadership.html" data-hl="lead">
         <small>לבסיסים, ישיבות, מכינות וארגונים</small>
-        <b>להזמנת הרצאה על יהדות ומנהיגות&nbsp;<svg aria-hidden="true"><use href="#i-arrow"/></svg></b>
+        <b><em class="l1">להזמנת הרצאה</em><em class="l2">על יהדות ומנהיגות&nbsp;<svg aria-hidden="true"><use href="#i-arrow"/></svg></em></b>
       </a>
       <a class="pick pick-mz" href="matzpen.html" data-hl="mz">
         <small>לרווקים ורווקות</small>
-        <b>להכיר את קורס המצפן – הדרך לזוגיות&nbsp;<svg aria-hidden="true"><use href="#i-arrow"/></svg></b>
+        <b><em class="l1">להכיר את קורס המצפן</em><em class="l2">הדרך לזוגיות&nbsp;<svg aria-hidden="true"><use href="#i-arrow"/></svg></em></b>
       </a>
     </div>
   </div>
