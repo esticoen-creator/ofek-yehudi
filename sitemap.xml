@@ -90,4 +90,8 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://ofek-yehudi.org/donations"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ofek-yehudi.org/en/donations"/>
   </url>
+  <url>
+    <loc>https://ofek-yehudi.org/en/donate</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofek-yehudi.org/en/donate"/>
+  </url>
 </urlset>
